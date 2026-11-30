@@ -63,6 +63,28 @@ function ServicesMenu({ open, onClose }) {
   );
 }
 
+/* White by default. The moon switches to dark and back; the choice is kept
+   in this browser (index.html applies it before the page draws). */
+function ThemeToggle({ wide = false }) {
+  const [dark, setDark] = useState(() => typeof document !== "undefined" && document.documentElement.dataset.theme === "dark");
+  const flip = () => {
+    const next = !dark;
+    setDark(next);
+    if (next) document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next ? "#0c0c0c" : "#ffffff");
+    try {
+      localStorage.setItem("tessy-theme", next ? "dark" : "light");
+    } catch {}
+  };
+  return (
+    <button type="button" className={wide ? "sheet-theme" : "cart-pill theme-pill"} onClick={flip} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark}>
+      {wide && (dark ? "Light mode" : "Dark mode")}
+      <Icon name={dark ? "sun" : "moon"} size={17} />
+    </button>
+  );
+}
+
 function Header() {
   /* The menu remembers where it was opened; navigating anywhere closes it. */
   const { pathname, hash } = useLocation();
@@ -182,6 +204,7 @@ function Header() {
           <Mark />
         </Link>
         <div className="hdr-end">
+          <ThemeToggle />
           <button type="button" className="cart-pill" onClick={() => setSearching(true)} aria-label="Search (Ctrl K)">
             <Icon name="search" size={17} />
           </button>
@@ -238,6 +261,7 @@ function Header() {
               </Link>
             </div>
           )}
+          <ThemeToggle wide />
           <Link
             to="/order"
             onClick={close}

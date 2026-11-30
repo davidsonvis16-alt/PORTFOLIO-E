@@ -9,7 +9,7 @@
   --ink: #000000;
   /* Text on an --ink background: white by day, black at night. */
   --on-ink: #ffffff;
-  color-scheme: light dark;
+  color-scheme: light;
   --sub: #5c5c5c;
   --line: #e3e3e3;
   --blue: #2433ff;
@@ -781,11 +781,9 @@ a:hover > .mark .mark-dot { transform: rotate(18deg) translateY(-0.4px); }
 
 
 /* ---------- dark mode ----------
-   Follows the phone's own setting (light or dark). The page declares
-   color-scheme, so browsers that force-darken pages leave this one alone and
-   use these colours instead. */
-@media (prefers-color-scheme: dark) {
-  :root {
+   White is the default for everyone. Dark is opt-in from the moon button in
+   the header and remembered in the browser (html[data-theme="dark"]). */
+html[data-theme="dark"] {
     --paper: #0c0c0c;
     --paper-2: #1a1a1a;
     --ink: #f3f3f3;
@@ -794,17 +792,17 @@ a:hover > .mark .mark-dot { transform: rotate(18deg) translateY(-0.4px); }
     --line: #2a2a2a;
     --blue: #8290ff;
     --green: #3fcf8e;
+    color-scheme: dark;
   }
-  .hdr-nav, .cart-pill, .jump .pill-link { background: rgba(32, 32, 32, 0.6); border-color: rgba(255, 255, 255, 0.08); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.4); }
-  .hdr-nav .pill-link:hover, .mega-btn.is-open { background: rgba(255, 255, 255, 0.08); }
-  .hdr-nav .pill-link[aria-current="page"], .acct-pill.is-in { background: rgba(255, 255, 255, 0.92); color: #000; box-shadow: none; }
-  .cart-pill:hover, .jump .pill-link:hover { background: rgba(60, 60, 60, 0.8); }
-  .act:hover, .act-solid:hover, .act-quiet:hover { background: var(--dot); border-color: var(--dot); color: #fff; }
-  .print, .case-tape { background: #f3f3f3; }
-  .case-paper { box-shadow: 0 18px 34px rgba(0, 0, 0, 0.5); }
-  .mega-panel { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); }
-  img { filter: none; }
-}
+html[data-theme="dark"] .hdr-nav, html[data-theme="dark"] .cart-pill, html[data-theme="dark"] .jump .pill-link { background: rgba(32, 32, 32, 0.6); border-color: rgba(255, 255, 255, 0.08); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.4); }
+html[data-theme="dark"] .hdr-nav .pill-link:hover, html[data-theme="dark"] .mega-btn.is-open { background: rgba(255, 255, 255, 0.08); }
+html[data-theme="dark"] .hdr-nav .pill-link[aria-current="page"], html[data-theme="dark"] .acct-pill.is-in { background: rgba(255, 255, 255, 0.92); color: #000; box-shadow: none; }
+html[data-theme="dark"] .cart-pill:hover, html[data-theme="dark"] .jump .pill-link:hover { background: rgba(60, 60, 60, 0.8); }
+html[data-theme="dark"] .act:hover, html[data-theme="dark"] .act-solid:hover, html[data-theme="dark"] .act-quiet:hover { background: var(--dot); border-color: var(--dot); color: #fff; }
+html[data-theme="dark"] .print, html[data-theme="dark"] .case-tape { background: #f3f3f3; }
+html[data-theme="dark"] .case-paper { box-shadow: 0 18px 34px rgba(0, 0, 0, 0.5); }
+html[data-theme="dark"] .mega-panel { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); }
+html[data-theme="dark"] img { filter: none; }
 
 
 /* What we build: one colour, the ink — the page was too colourful. */
@@ -859,6 +857,8 @@ a:hover > .mark .mark-dot { transform: rotate(18deg) translateY(-0.4px); }
   .hero-split .hero-title { font-size: clamp(38px, 10vw, 64px); }
   .mosaic { margin-top: 70px; }
 }
+
+.sheet-theme { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 12px; padding: 16px 20px; border-radius: 999px; background: var(--paper-2); color: var(--ink); font-size: 18px; font-weight: 700; }
 
 /* Design & branding list and the questions */
 .design-price { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 800; color: var(--ink); }

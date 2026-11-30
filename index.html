@@ -2,9 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      /* White by default; dark only if the visitor chose it with the moon button. */
+      try { if (localStorage.getItem("tessy-theme") === "dark") { document.documentElement.dataset.theme = "dark"; document.querySelector('meta[name="theme-color"]').content = "#0c0c0c"; } } catch (e) {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Tessy — websites, apps and ad campaigns for businesses all over Kenya. Built to load on mobile data, fixed prices in shillings, M-Pesa built in." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -54,7 +57,7 @@
       @keyframes intro-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
       @keyframes intro-dot { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
       html.intro, html.intro body { overflow: hidden; }
-      @media (prefers-color-scheme: dark) { #intro { background: #0c0c0c; color: #f3f3f3; } }
+      html[data-theme="dark"] #intro { background: #0c0c0c; color: #f3f3f3; }
       @media (prefers-reduced-motion: reduce) { #intro svg { animation: none; } }
     </style>
   </head>
