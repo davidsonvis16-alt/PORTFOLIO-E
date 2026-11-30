@@ -11,7 +11,7 @@ import { useSession } from "./supabase";
    links with an icon, a name and one line each, and a coloured card on the
    right that starts an order. Each link opens the order page with that
    package already in the cart. */
-const MEGA_GROUPS = ["Websites", "Platforms & apps", "Ads"];
+const MEGA_GROUPS = ["Websites", "Platforms & apps", "Ads", "Design & branding"];
 
 function ServicesMenu({ open, onClose }) {
   return (

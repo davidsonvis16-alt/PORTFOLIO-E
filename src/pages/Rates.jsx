@@ -1,4 +1,4 @@
-import { AD_BUNDLE, AD_TERMS, OFFER_ENDS, mailLink } from "../data";
+import { AD_BUNDLE, AD_TERMS, DESIGN, OFFER_ENDS, mailLink } from "../data";
 import { AdRows, PriceRows, Steps } from "../blocks";
 import { Link } from "react-router-dom";
 import { PayMethods, SecHead, BlockText } from "../ui";
@@ -16,6 +16,7 @@ export default function Rates() {
         <nav className="jump rise" aria-label="Jump to">
           <a href="#sites" className="pill-link">Websites</a>
           <a href="#ads" className="pill-link">Ad design</a>
+          <a href="#design" className="pill-link">Design & branding</a>
           <a href="#paying" className="pill-link">Paying</a>
         </nav>
       </section>
@@ -33,8 +34,26 @@ export default function Rates() {
         </p>
       </section>
 
+      <section id="design" className="wrap sec" aria-labelledby="design-title">
+        <SecHead n="03" title="Design & branding" id="design-title" note="Starting prices. Exact price agreed before we start." />
+        <ul className="ledger">
+          {DESIGN.map((d) => (
+            <li key={d.key}>
+              <span>
+                {d.name}
+                <small> — {d.blurb}</small>
+              </span>
+              <b>
+                from {d.from.toLocaleString("en-US")}
+                {d.unit ? ` ${d.unit}` : ""}
+              </b>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section id="paying" className="wrap sec" aria-labelledby="paying-title">
-        <SecHead n="03" title="How paying works" id="paying-title" note="60% to start, 40% at launch. Domain and database are yours." />
+        <SecHead n="04" title="How paying works" id="paying-title" note="60% to start, 40% at launch. Domain and database are yours." />
         <Steps />
         <div className="pay-strip">
           <PayMethods />

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AD_CAMPAIGNS, AD_TIERS, CASE_META, CASE_STUDIES, FACTS, LOCATION, OFFER_ENDS, OTHER_BUILDS, OWNERSHIP, PLACEHOLDER, PRICING_TIERS, SITE_TYPES, adSrc, phone, mailLink } from "../data";
+import { AD_CAMPAIGNS, AD_TIERS, CASE_META, DESIGN, CASE_STUDIES, FACTS, LOCATION, OFFER_ENDS, OTHER_BUILDS, OWNERSHIP, PLACEHOLDER, PRICING_TIERS, SITE_TYPES, adSrc, phone, mailLink } from "../data";
 import { Contact, PriceRows, Steps } from "../blocks";
 import { BandHead, BlockText, Mounted, Placeholder } from "../ui";
 
@@ -178,31 +178,67 @@ function Doodles() {
   );
 }
 
+/* The hero's right side: a mosaic of sharp tiles — a person cut out of her
+   photo, popping over the top of a pink tile, and drawn icons for what we
+   make. Our answer to the tile heroes Kenyan agencies use, in our blocks. */
+const art = (name) => MAKES.find(([n]) => n === name)[2];
+function Mosaic() {
+  return (
+    <div className="mosaic rise" aria-hidden="true">
+      <span className="mo mo-pop">
+        <svg viewBox="0 0 6 6" shapeRendering="crispEdges">
+          <path d="M1 0.5h4v1H3.5v4h-1v-4H1z" fill="currentColor" stroke="none" />
+          <rect x="4.2" y="4.5" width="1" height="1" fill="#000" stroke="none" />
+        </svg>
+      </span>
+      <span className="mo mo-ink mo-wide">
+        <svg viewBox="0 0 120 120">{art("Websites")}</svg>
+        <b>Websites &amp; apps</b>
+      </span>
+      <span className="mo mo-person">
+        <img src="/work/m/hero-cut.webp" alt="" width="700" height="1172" fetchPriority="high" decoding="async" />
+        <span className="sticker mo-sticker">Fixed prices</span>
+      </span>
+      <span className="mo mo-soft">
+        <svg viewBox="0 0 120 120">
+          <path d="M30 92l8-24 46-46 16 16-46 46z" fill="var(--soft-ink)" />
+          <path d="M76 30l16 16M30 92l24-8" />
+          <path d="M22 104h40" />
+        </svg>
+        <b>Branding &amp; print</b>
+      </span>
+      <span className="mo mo-ink">
+        <svg viewBox="0 0 120 120">{art("Ads")}</svg>
+        <b>Ads &amp; social</b>
+      </span>
+    </div>
+  );
+}
+
 function Hero() {
   return (
-    <section className="wrap hero" aria-labelledby="hero-title">
-      <p className="hero-meta rise" aria-label="At a glance">
-        <span>Websites, apps &amp; ad campaigns</span>
-        <span>{LOCATION}</span>
-        <span>End-of-year prices until {OFFER_ENDS}</span>
-      </p>
-      <h1 id="hero-title" className="hero-title rise">
-        <Typewriter />
-      </h1>
-      <div className="hero-foot rise">
-        <p className="hero-copy">
-          Fast sites, M-Pesa built in, fixed prices. We host.
+    <section className="wrap hero hero-split" aria-labelledby="hero-title">
+      <div className="hero-left">
+        <p className="hero-meta rise" aria-label="At a glance">
+          <span>Websites, apps, design &amp; ads</span>
+          <span>{LOCATION}</span>
         </p>
-        <div className="hero-acts">
-          <Link to="/work" className="act act-solid">
-            See the work <span aria-hidden="true">→</span>
-          </Link>
-          <a href={mailLink("Hi Tessy, I'd like to start a project.")} target="_blank" rel="noopener noreferrer" className="act act-quiet">
-            Email us <span aria-hidden="true">↗</span>
-          </a>
+        <h1 id="hero-title" className="hero-title rise">
+          <Typewriter />
+        </h1>
+        <div className="hero-foot rise">
+          <p className="hero-copy">Fast sites, M-Pesa built in, fixed prices. Logos, print and posters too. We host.</p>
+          <div className="hero-acts">
+            <Link to="/work" className="act act-solid">
+              See the work <span aria-hidden="true">→</span>
+            </Link>
+            <Link to="/order" className="act act-quiet">
+              Get a free quote <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
-        <Doodles />
       </div>
+      <Mosaic />
       <dl className="facts rise">
         {FACTS.map((f, i) => (
           <div key={f.label} className={`fact ${["t-lilac", "t-pink", "t-ink"][i]}`}>
@@ -450,7 +486,7 @@ function LiveSites() {
 function Ads() {
   return (
     <section className="wrap band" aria-labelledby="ads-title">
-      <BandHead n="04" title="Ad campaigns" id="ads-title" note="Concept brands." />
+      <BandHead n="05" title="Ad campaigns" id="ads-title" note="Concept brands." />
       <AdBoard />
       <div className="band-end">
         <p>
@@ -514,7 +550,7 @@ function Emails() {
 function Prices() {
   return (
     <section className="wrap band" aria-labelledby="prices-title">
-      <BandHead n="05" title="Prices" id="prices-title" note={`Until ${OFFER_ENDS}.`} />
+      <BandHead n="06" title="Prices" id="prices-title" note={`Until ${OFFER_ENDS}.`} />
       <PriceRows />
       <p className="own">
         <span className="w-blue">{OWNERSHIP.ours}</span> {OWNERSHIP.theirs}
@@ -532,8 +568,59 @@ function Prices() {
 function HowItWorks() {
   return (
     <section className="wrap band" aria-labelledby="how-title">
-      <BandHead n="06" title="How it works" id="how-title" note="60% to start, 40% at launch." />
+      <BandHead n="07" title="How it works" id="how-title" note="60% to start, 40% at launch." />
       <Steps />
+    </section>
+  );
+}
+
+/* Graphic design & branding: written on the page like the emails list —
+   the name heavy, one thin line, the starting price. */
+function Design() {
+  return (
+    <section id="design" className="wrap band" aria-labelledby="design-title">
+      <BandHead n="04" title="Design & branding" id="design-title" note="Logos, print and everything with your name on it." />
+      <ul className="mails design-list">
+        {DESIGN.map((d) => (
+          <li key={d.key} className="mail" data-reveal>
+            <h3>{d.name}</h3>
+            <p>{d.blurb}</p>
+            <Link to={`/order?p=${d.key}`} className="design-price">
+              from KSh {d.from.toLocaleString("en-US")}
+              {d.unit ? ` ${d.unit}` : ""} →
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* Questions people ask before they start. */
+const FAQ = [
+  ["Do I own my website?", "Yes. The domain, the database and the content are in your name. We host the site and keep it running."],
+  ["How long does it take?", "A landing page in about a week. Bigger sites, shops and apps take two to four weeks — you get a date before we start."],
+  ["How do I pay?", "M-Pesa, Airtel Money or card. 60% to start and 40% at launch, at a fixed price agreed first."],
+  ["Can you change my site later?", "Yes. Small changes are part of the monthly upkeep; bigger additions are priced before we do them."],
+  ["Do you work outside Nairobi?", "All over Kenya. Everything happens by email, calls and M-Pesa, so where you are doesn't matter."],
+  ["Can you do my logo and posters too?", "Yes — logos, brand kits, flyers, company profiles, packaging and ad posters, from KSh 1,000."],
+];
+
+function Faq() {
+  return (
+    <section className="wrap band" aria-labelledby="faq-title">
+      <BandHead n="08" title="Questions" id="faq-title" note="Asked before almost every project." />
+      <div className="faq">
+        {FAQ.map(([q, a], i) => (
+          <details key={q} className="faq-item" open={i === 0}>
+            <summary>
+              {q}
+              <span className="faq-plus" aria-hidden="true" />
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
     </section>
   );
 }
@@ -546,10 +633,12 @@ export default function Home() {
       <ClientWork />
       <WhatWeBuild />
       <Emails />
+      <Design />
       <Ads />
       <Prices />
       <HowItWorks />
-      <Contact n="07" />
+      <Faq />
+      <Contact n="09" />
     </>
   );
 }

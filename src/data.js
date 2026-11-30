@@ -651,6 +651,19 @@ export const OWNERSHIP = {
 /* What can be ordered. "from" is the starting price in shillings, taken from
    the plans above (Landing Page, Business Site, Custom Build) and the ad
    price list; null means it is quoted once we know the job. */
+/* Graphic design and branding. Starting prices — set by Tessy, change them
+   here and they change everywhere (home, Prices, Services menu, Order). */
+export const DESIGN = [
+  { key: "logo", name: "Logo design", icon: "pen", from: 3500, blurb: "Your logo in colour, black and white, and as an app icon." },
+  { key: "brandkit", name: "Brand kit", icon: "star", from: 12000, blurb: "Logo, colours, fonts, rules and ready-made templates." },
+  { key: "flyer", name: "Flyers & brochures", icon: "image", from: 1500, unit: "a side", blurb: "Print-ready at any size, with bleed." },
+  { key: "profile", name: "Company profile", icon: "book", from: 8000, blurb: "Up to 12 pages, for print and PDF." },
+  { key: "cards", name: "Business cards & stationery", icon: "tag", from: 1500, blurb: "Cards, letterhead and an email signature." },
+  { key: "packaging", name: "Packaging & labels", icon: "bag", from: 4000, blurb: "Labels, boxes and stickers for your product." },
+  { key: "event", name: "Event branding", icon: "flame", from: 6000, blurb: "Banner, roll-up, backdrop and badges." },
+  { key: "seo", name: "SEO & Google setup", icon: "search", from: 8000, blurb: "Google Business profile, page titles, sitemap, Search Console." },
+];
+
 export const PACKAGES = [
   { key: "business", group: "Websites", name: "Business site", icon: "home", from: 30000, blurb: "Who you are, what you sell, where to find you." },
   { key: "restaurant", group: "Websites", name: "Restaurant site", icon: "utensils", from: 30000, blurb: "Menu, photos, location and WhatsApp orders." },
@@ -666,6 +679,7 @@ export const PACKAGES = [
   { key: "poster", group: "Ads", name: "Poster", icon: "image", from: 1000, unit: "each", blurb: "One feed post or story for one offer." },
   { key: "monthly", group: "Ads", name: "Monthly content", icon: "image", from: 9000, unit: "a month", blurb: "12 posts and 4 stories a month." },
   { key: "campaign", group: "Ads", name: "Brand campaign", icon: "flame", from: 18000, blurb: "Posts, stories and a billboard." },
+  ...DESIGN.map((d) => ({ ...d, group: "Design & branding" })),
 ];
 
 /* Looks to start from on the order form. The swatches only illustrate the
