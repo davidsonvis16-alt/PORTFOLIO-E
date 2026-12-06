@@ -63,3 +63,9 @@ end $$;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
+
+-- Emails (api/cron.js and api/paystack.js keep these up to date).
+alter table public.services add column if not exists reminded_for date;        -- due date last reminded
+alter table public.invoices add column if not exists emailed_at timestamptz;   -- invoice sent
+alter table public.invoices add column if not exists receipt_sent_at timestamptz;
+alter table public.invoices add column if not exists paid_via text;            -- M-Pesa, Card, Bank…

@@ -12,7 +12,8 @@ const POLL_FOR_MS = 2.5 * 60 * 1000;
 export default function Pay() {
   const [params] = useSearchParams();
   const [method, setMethod] = useState("mpesa");
-  const [f, setF] = useState({ amount: params.get("amount") || "", ref: params.get("ref") || "", phone: "", email: "" });
+  const [f, setF] = useState({ amount: params.get("amount") || "", ref: params.get("ref") || "", phone: "", email: params.get("email") || "" });
+  const invoice = params.get("invoice") || "";
   const [state, setState] = useState(params.get("done") ? { status: "checking", reference: params.get("reference") || params.get("trxref") } : { status: "idle" });
   const started = useRef(0);
   const set = (k) => (e) => setF((prev) => ({ ...prev, [k]: e.target.value }));
@@ -41,7 +42,7 @@ export default function Pay() {
     started.current = 0;
     setState({ status: "sending" });
     try {
-      const r = await fetch("/api/pay", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, method }) });
+      const r = await fetch("/api/pay", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, method, invoice }) });
       const out = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(out.error || "Payment could not start.");
       if (method === "checkout") return window.location.assign(out.url);

@@ -64,7 +64,8 @@ export default async function handler(req, res) {
   if (!Number.isFinite(amount) || amount < MIN || amount > MAX) return res.status(400).json({ error: `Enter an amount between KSh ${MIN} and KSh ${MAX.toLocaleString("en-US")}.` });
   if (!isEmail(email)) return res.status(400).json({ error: "Add your email — Paystack sends the receipt there." });
 
-  const metadata = { order_ref: ref || "—", custom_fields: [{ display_name: "For", variable_name: "for", value: ref || "—" }] };
+  const invoice = /^[0-9a-f-]{36}$/i.test(b.invoice || "") ? b.invoice : undefined;
+  const metadata = { order_ref: ref || "—", invoice_id: invoice, custom_fields: [{ display_name: "For", variable_name: "for", value: ref || "—" }] };
 
   if (b.method === "mpesa") {
     const phone = kenyanPhone(b.phone);
