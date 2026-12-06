@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AD_CAMPAIGNS, AD_TIERS, CASE_META, DESIGN, CASE_STUDIES, FACTS, LOCATION, OFFER_ENDS, OTHER_BUILDS, OWNERSHIP, PLACEHOLDER, PRICING_TIERS, SITE_TYPES, adSrc, phone, mailLink } from "../data";
 import { Contact, PriceRows, Steps } from "../blocks";
-import { BandHead, BlockText, Mounted, Placeholder } from "../ui";
+import { BandHead, BlockText, Mark, Mounted, Placeholder } from "../ui";
 
 /* White page, black type. Colour lives in two places only: the cards, each
    in its own tone, and a few words. Cards change size and orientation as
@@ -525,9 +525,9 @@ function WhatWeBuild() {
 const EMAILS = [
   ["Order confirmations", "What they bought, the total, when it arrives."],
   ["Receipts & invoices", "With your logo, after every payment."],
+  ["Payment reminders", "Days before it's due, with a Pay button."],
   ["Booking reminders", "The day before, so fewer no-shows."],
   ["Offers & news", "Sales and new menus, to people who said yes."],
-  ["Welcome emails", "A hello when someone signs up."],
   ["Your own address", "hello@yourbusiness.co.ke, not a Gmail."],
 ];
 
@@ -543,7 +543,53 @@ function Emails() {
           </li>
         ))}
       </ul>
+      <Letters />
     </section>
+  );
+}
+
+/* Our own three, shrunk onto the page: what a client actually gets. */
+const LETTERS = [
+  { kind: "Reminder", title: "Due in 5 days", rows: [["Service", "Website upkeep"], ["Due", "Fri 11 Dec"]], total: ["Amount", "KSh 3,000"], end: "pay" },
+  { kind: "Invoice", no: "INV-3F9A2C", title: "Invoice", rows: [["Website — deposit", "KSh 12,500"], ["Due", "Sun 13 Dec"]], total: ["Total", "KSh 12,500"], end: "pay" },
+  { kind: "Receipt", no: "RCT-T83920", title: "Payment received", rows: [["Method", "M-Pesa"], ["Paid", "Sun 6 Dec"]], total: ["Total paid", "KSh 12,500"], end: "stamp" },
+];
+
+function Letters() {
+  return (
+    <div className="letters" aria-label="Our reminder, invoice and receipt emails">
+      {LETTERS.map((l) => (
+        <article key={l.kind} className="letter" data-reveal>
+          <header>
+            <Mark />
+            <span>
+              {l.kind}
+              {l.no && <b>{l.no}</b>}
+            </span>
+          </header>
+          <h3>
+            {l.title}
+            <span className="dot">.</span>
+          </h3>
+          <dl>
+            {l.rows.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+            <div className="letter-total">
+              <dt>{l.total[0]}</dt>
+              <dd>{l.total[1]}</dd>
+            </div>
+          </dl>
+          {l.end === "pay" ? <span className="letter-pay">Pay {l.total[1]} →</span> : <span className="letter-stamp">PAID</span>}
+          <p className="letter-sign">
+            — <b>Tessy</b>
+          </p>
+        </article>
+      ))}
+    </div>
   );
 }
 

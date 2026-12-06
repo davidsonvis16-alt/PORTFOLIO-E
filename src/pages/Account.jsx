@@ -135,16 +135,24 @@ export default function Account() {
           <ul className="acct-list">
             {data.invoices.map((i) => (
               <li key={i.id} className="acct-card">
+                <span className="acct-no">INV-{i.id.replace(/-/g, "").slice(0, 6).toUpperCase()}</span>
                 <b>{i.description}</b>
                 <span className="acct-amount">{ksh(i.amount)}</span>
+                {i.paid_at && <span className="acct-stamp">PAID</span>}
                 <dl>
                   <div>
                     <dt>{i.paid_at ? "Paid" : "Due"}</dt>
                     <dd>{i.paid_at ? day(i.paid_at) : <Due date={i.due_on} />}</dd>
                   </div>
+                  {i.paid_via && (
+                    <div>
+                      <dt>Method</dt>
+                      <dd>{i.paid_via}</dd>
+                    </div>
+                  )}
                 </dl>
                 {!i.paid_at && (
-                  <Link to={`/pay?amount=${i.amount}&ref=${encodeURIComponent(i.description)}`} className="act act-solid">
+                  <Link to={`/pay?${new URLSearchParams({ amount: i.amount, ref: `INV-${i.id.replace(/-/g, "").slice(0, 6).toUpperCase()} — ${i.description}`.slice(0, 60), invoice: i.id, email: session.user.email })}`} className="act act-solid">
                     Pay now <span aria-hidden="true">→</span>
                   </Link>
                 )}

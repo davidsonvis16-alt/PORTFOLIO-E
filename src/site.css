@@ -1012,3 +1012,33 @@ html[data-theme="dark"] img { filter: none; }
   .index-site { grid-column: 2; }
   .index-row:hover .index-title { transform: none; }
 }
+
+/* Mini reminder / invoice / receipt letters under the Emails list: white
+   sheets laid on the page, sharp corners, a little off-straight. */
+.letters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 56px; }
+.letter { background: #fff; color: #000; padding: 22px 22px 18px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 14px 34px -18px rgba(0,0,0,.28); transform: rotate(-1.2deg); }
+.letter:nth-child(2) { transform: rotate(.8deg) translateY(10px); }
+.letter:nth-child(3) { transform: rotate(-.4deg); }
+.letter header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 22px; }
+.letter header .mark { color: #000; }
+.letter header .mark-blocks { height: 15px; }
+.letter header span { font-size: 8.5px; font-weight: 300; letter-spacing: .12em; text-transform: uppercase; color: #666; text-align: right; line-height: 1.5; }
+.letter header b { display: block; font-weight: 800; color: #000; }
+.letter h3 { font-size: 22px; font-weight: 900; letter-spacing: -.04em; line-height: 1.05; margin-bottom: 14px; color: #000; }
+.letter h3 .dot { color: #e0479e; }
+.letter dl > div { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-top: 1px solid #e6e6e6; font-size: 10.5px; }
+.letter dt { font-weight: 300; color: #666; }
+.letter dd { font-weight: 600; text-align: right; }
+.letter .letter-total { border-top: 2px solid #000; padding-top: 9px; align-items: baseline; }
+.letter .letter-total dt { font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: 9px; color: #000; }
+.letter .letter-total dd { font-size: 17px; font-weight: 900; letter-spacing: -.02em; }
+.letter-pay { display: inline-block; margin-top: 14px; background: #000; color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 10.5px; font-weight: 800; }
+.letter-stamp { display: inline-block; margin-top: 14px; border: 2px solid #e0479e; color: #e0479e; padding: 4px 9px; font-size: 10px; font-weight: 900; letter-spacing: .2em; transform: rotate(-6deg); }
+.letter-sign { margin-top: 14px; font-size: 10.5px; font-weight: 300; }
+.letter-sign b { font-weight: 900; }
+@media (max-width: 900px) { .letters { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .letters { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 16px; margin: 40px calc(var(--gut) * -1) 0; padding: 6px var(--gut) 30px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .letter { scroll-snap-align: center; } .letter, .letter:nth-child(2), .letter:nth-child(3) { transform: none; } }
+
+/* Account invoices: number, PAID stamp. */
+.acct-no { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--sub); }
+.acct-stamp { align-self: flex-start; border: 2px solid #e0479e; color: #e0479e; padding: 3px 9px; font-size: 11px; font-weight: 900; letter-spacing: .2em; }
