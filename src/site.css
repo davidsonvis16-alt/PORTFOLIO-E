@@ -1156,8 +1156,3 @@ html[data-theme="dark"] img { filter: none; }
   .ds-list { grid-template-columns: 1fr; gap: 56px; }
 }
 
-/* Live sites on Home: soft colour tiles, no photos. */
-.badge-soft { display: grid; place-items: center; transition: filter .3s var(--ease); }
-.badge-letter { font-size: clamp(56px, 5vw, 76px); font-weight: 900; letter-spacing: -.06em; color: #111; line-height: 1; transition: transform .4s var(--ease); }
-.badge:hover .badge-letter { transform: scale(1.08); }
-.badge:hover .badge-soft { filter: saturate(1.4) brightness(.98); }
