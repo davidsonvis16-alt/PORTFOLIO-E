@@ -664,6 +664,17 @@ export const DESIGN = [
   { key: "seo", name: "SEO & Google setup", icon: "search", from: 8000, blurb: "Google Business profile, page titles, sitemap, Search Console.", kinds: ["Google Business profile", "Google Maps pin", "Search Console", "Page titles"] },
 ];
 
+/* Running the marketing, not only making it. Ad spend is the client's own,
+   paid straight to Meta, TikTok or Google. */
+export const MARKETING = [
+  { key: "social", name: "Social media management", icon: "heart", from: 15000, unit: "a month", blurb: "We post, write the captions and reply. Instagram, TikTok, Facebook." },
+  { key: "metaads", name: "Meta & TikTok ads", icon: "live", from: 10000, unit: "a month", blurb: "We set up, run and tune your paid ads. Ad spend is yours." },
+  { key: "googleads", name: "Google Ads", icon: "search", from: 10000, unit: "a month", blurb: "Show up when people search for what you sell." },
+  { key: "emailwa", name: "Email & WhatsApp campaigns", icon: "sound", from: 6000, unit: "a month", blurb: "Offers and news to customers who said yes." },
+  { key: "shoot", name: "Photo & video shoot", icon: "play", from: 12000, unit: "a day", blurb: "Your products, place and people, ready for posts and reels." },
+  { key: "plan", name: "Marketing plan", icon: "star", from: 8000, blurb: "Who to reach, where, what to post, and a monthly budget." },
+];
+
 export const PACKAGES = [
   { key: "business", group: "Websites", name: "Business site", icon: "home", from: 30000, blurb: "Who you are, what you sell, where to find you." },
   { key: "restaurant", group: "Websites", name: "Restaurant site", icon: "utensils", from: 30000, blurb: "Menu, photos, location and WhatsApp orders." },
@@ -680,6 +691,7 @@ export const PACKAGES = [
   { key: "monthly", group: "Ads", name: "Monthly content", icon: "image", from: 9000, unit: "a month", blurb: "12 posts and 4 stories a month." },
   { key: "campaign", group: "Ads", name: "Brand campaign", icon: "flame", from: 18000, blurb: "Posts, stories and a billboard." },
   ...DESIGN.map((d) => ({ ...d, group: "Design & branding" })),
+  ...MARKETING.map((d) => ({ ...d, group: "Marketing" })),
 ];
 
 /* Looks to start from on the order form. The swatches only illustrate the

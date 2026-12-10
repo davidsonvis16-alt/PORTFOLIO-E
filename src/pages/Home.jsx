@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { CASE_META, CASE_STUDIES, FACTS, LOCATION, OFFER_ENDS, OTHER_BUILDS, OWNERSHIP, PLACEHOLDER, PRICING_TIERS, SITE_TYPES, phone, mailLink } from "../data";
+import { CASE_META, CASE_STUDIES, FACTS, LOCATION, MARKETING, OFFER_ENDS, OTHER_BUILDS, OWNERSHIP, PLACEHOLDER, PRICING_TIERS, SITE_TYPES, phone, mailLink } from "../data";
 import { Contact, PriceRows, Steps } from "../blocks";
 import LIVE from "../live.json";
 import { BandHead, BlockText, Mark, Mounted, Placeholder } from "../ui";
@@ -549,10 +549,31 @@ function Letters() {
   );
 }
 
+/* Running it for them: written on the page like the emails list. */
+function Marketing() {
+  return (
+    <section id="marketing" className="wrap band" aria-labelledby="marketing-title">
+      <BandHead n="04" title="Marketing" id="marketing-title" note="We run it for you." />
+      <ul className="mails">
+        {MARKETING.map((d) => (
+          <li key={d.key} className="mail" data-reveal>
+            <h3>{d.name}</h3>
+            <p>{d.blurb}</p>
+            <Link to={`/order?p=${d.key}`} className="design-price">
+              from KSh {d.from.toLocaleString("en-US")}
+              {d.unit ? ` ${d.unit}` : ""} →
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Prices() {
   return (
     <section className="wrap band" aria-labelledby="prices-title">
-      <BandHead n="04" title="Prices" id="prices-title" note={`Until ${OFFER_ENDS}.`} />
+      <BandHead n="05" title="Prices" id="prices-title" note={`Until ${OFFER_ENDS}.`} />
       <PriceRows />
       <p className="own">
         <span className="w-blue">{OWNERSHIP.ours}</span> {OWNERSHIP.theirs}
@@ -570,7 +591,7 @@ function Prices() {
 function HowItWorks() {
   return (
     <section className="wrap band" aria-labelledby="how-title">
-      <BandHead n="05" title="How it works" id="how-title" note="60% to start, 40% at launch." />
+      <BandHead n="06" title="How it works" id="how-title" note="60% to start, 40% at launch." />
       <Steps />
     </section>
   );
@@ -590,7 +611,7 @@ const FAQ = [
 function Faq() {
   return (
     <section className="wrap band" aria-labelledby="faq-title">
-      <BandHead n="06" title="Questions" id="faq-title" note="Asked before almost every project." />
+      <BandHead n="07" title="Questions" id="faq-title" note="Asked before almost every project." />
       <div className="faq">
         {FAQ.map(([q, a], i) => (
           <details key={q} className="faq-item" open={i === 0}>
@@ -614,10 +635,11 @@ export default function Home() {
       <ClientWork />
       <WhatWeBuild />
       <Emails />
+      <Marketing />
       <Prices />
       <HowItWorks />
       <Faq />
-      <Contact n="07" />
+      <Contact n="08" />
     </>
   );
 }

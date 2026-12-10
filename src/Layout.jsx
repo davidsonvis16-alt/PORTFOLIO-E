@@ -11,7 +11,7 @@ import { useSession } from "./supabase";
    links with an icon, a name and one line each, and a coloured card on the
    right that starts an order. Each link opens the order page with that
    package already in the cart. */
-const MEGA_GROUPS = ["Websites", "Platforms & apps", "Ads", "Design & branding"];
+const MEGA_GROUPS = ["Websites", "Platforms & apps", "Ads", "Design & branding", "Marketing"];
 
 function ServicesMenu({ open, onClose }) {
   return (
@@ -378,7 +378,7 @@ const TITLES = {
   "/": ["Tessy — Websites, apps & ads, Kenya", "Websites, apps, emails and ad campaigns for businesses all over Kenya. Fixed prices, M-Pesa built in, we host."],
   "/work": ["Work — Tessy", "Every site we've built, live: client sites and demos for restaurants, shops, schools and more in Kenya."],
   "/ads": ["Ads — Tessy", "Ad posters for Instagram, Facebook, TikTok and WhatsApp Status, from KSh 1,000."],
-  "/rates": ["Prices — Tessy", "Fixed prices for websites and ad design in Kenya: landing page KSh 15,000, business site KSh 30,000, custom build KSh 45,000."],
+  "/rates": ["Prices — Tessy", "Fixed prices for websites, ad design, branding and marketing in Kenya: landing page KSh 15,000, business site KSh 30,000, custom build KSh 45,000."],
   "/about": ["About — Tessy", "One team for every poster and every line of code, all over Kenya."],
   "/contact": ["Contact — Tessy", "Email hello@tessy.co.ke or ask for a call. We reply within a working day."],
   "/order": ["Order — Tessy", "Pick a website, app or ad package and get a fixed price."],
