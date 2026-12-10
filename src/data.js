@@ -671,7 +671,6 @@ export const MARKETING = [
   { key: "metaads", name: "Meta & TikTok ads", icon: "live", from: 10000, unit: "a month", blurb: "We set up, run and tune your paid ads. Ad spend is yours." },
   { key: "googleads", name: "Google Ads", icon: "search", from: 10000, unit: "a month", blurb: "Show up when people search for what you sell." },
   { key: "emailwa", name: "Email & WhatsApp campaigns", icon: "sound", from: 6000, unit: "a month", blurb: "Offers and news to customers who said yes." },
-  { key: "shoot", name: "Photo & video shoot", icon: "play", from: 12000, unit: "a day", blurb: "Your products, place and people, ready for posts and reels." },
   { key: "plan", name: "Marketing plan", icon: "star", from: 8000, blurb: "Who to reach, where, what to post, and a monthly budget." },
 ];
 
