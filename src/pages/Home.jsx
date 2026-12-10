@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AD_CAMPAIGNS, AD_TIERS, CASE_META, DESIGN, CASE_STUDIES, FACTS, LOCATION, OFFER_ENDS, OTHER_BUILDS, OWNERSHIP, PLACEHOLDER, PRICING_TIERS, SITE_TYPES, adSrc, phone, mailLink } from "../data";
+import { CASE_META, CASE_STUDIES, FACTS, LOCATION, OFFER_ENDS, OTHER_BUILDS, OWNERSHIP, PLACEHOLDER, PRICING_TIERS, SITE_TYPES, mailLink } from "../data";
 import { Contact, PriceRows, Steps } from "../blocks";
+import LIVE from "../live.json";
 import { BandHead, BlockText, Mark, Mounted, Placeholder } from "../ui";
 
 /* White page, black type. Colour lives in two places only: the cards, each
@@ -344,16 +345,13 @@ function ClientWork() {
           <span className="w-blue">{FACTS[0].value} client sites</span>, {FACTS[1].value} demos.
         </p>
         <Link to="/work" className="act">
-          All work <span aria-hidden="true">→</span>
+          Design, ads and all work <span aria-hidden="true">→</span>
         </Link>
       </div>
     </section>
   );
 }
 
-/* The campaigns on a sideways rail: big and small cards in turn, swipe or
-   step through, with a bar that shows how far along you are. */
-const COVER_TONES = ["t-tomato", "t-lilac", "t-ink", "t-green", "t-pink", "t-blue"];
 
 /* A sideways scroller with arrow buttons and a bar that shows how far along
    you are. Swipe on a phone, click or use the keyboard on a computer. */
@@ -398,58 +396,17 @@ function Rail({ label, className = "", children }) {
   );
 }
 
-/* The campaigns as a staggered board: three columns (two on a phone) of
-   covers cut to different shapes, so no two neighbours line up. */
-const COVER_SHAPES = ["is-tall", "is-square", "is-mid", "is-square", "is-tall", "is-mid"];
 
-function AdBoard() {
-  return (
-    <ul className="covers">
-      {AD_CAMPAIGNS.map((c, i) => (
-        <li key={c.key} className="cover-slot" data-reveal>
-          <Link to={`/ads#${c.key}`} className={`cover ${COVER_TONES[i % COVER_TONES.length]}`}>
-            <span className={`cover-img ${COVER_SHAPES[i % COVER_SHAPES.length]}`}>
-              <img src={adSrc(c.key, c.cover, true)} alt="" width="640" height="800" loading="lazy" decoding="async" />
-            </span>
-            <span className="cover-text">
-              <b>{c.name}</b>
-              <span>{c.sector.split(" · ")[0]}</span>
-              <span className="cover-go" aria-hidden="true">
-                →
-              </span>
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 /* Every site that is live right now, as round badges with the address under
    the name — clients first, then our own builds. */
 const host = (url) => new URL(url).hostname.replace(/^www\./, "");
-/* Each site wears a moody photo of what it sells instead of a screenshot
-   (Pexels, free licence), picked to suit the place. */
-const COVERS = {
-  "BakeMart Coffee House": ["bakemart", "Cézanne"],
-  "Global Mogul": ["global-mogul", "Caillebotte"],
-  "Fidel Castrol": ["fidel", "Renoir"],
-  "Aspire Safety Academy": ["aspire", "Monet"],
-  "Frame Zetu": ["framezetu", "Van Gogh"],
-  "Cha Bao": ["chabao", "Hokusai"],
-  "Kahawa & Crumb": ["kahawa", "Renoir"],
-  "Maison Kiatu": ["kiatu", "Mucha"],
-  Jave: ["jave", "Hiroshige"],
-  Petal: ["petal", "Renoir"],
-  Haven: ["haven", "Van Gogh"],
-  "Kijani Kafe": ["kijani", "Monet"],
-};
-const cover = (name, img) => (COVERS[name] ? { art: `/work/art/${COVERS[name][0]}.jpg`, artist: COVERS[name][1] } : { art: phone(img), artist: "" });
+/* Plain soft colour tiles, no photos: the name's first letter, big. */
+const SOFT = ["#f2f2f2", "#ffe3ef", "#ebe8ff", "#e3f2ea", "#fff1d6", "#e3ecff"];
 const LIVE_SITES = [
-  ...CASE_STUDIES.map((s) => ({ name: s.client, url: s.demo, sticker: null, ...cover(s.client, s.img) })),
-  ...OTHER_BUILDS.filter((b) => b.demo?.startsWith("http"))
-    .map((b) => ({ name: b.title, url: b.demo, sticker: "Demo", ...cover(b.title, b.img) })),
-];
+  ...CASE_STUDIES.map((s) => ({ name: s.client, url: s.demo, sticker: null })),
+  ...OTHER_BUILDS.filter((b) => b.demo?.startsWith("http")).map((b) => ({ name: b.title, url: b.demo, sticker: "Demo" })),
+].filter((site) => LIVE.sites[site.url] !== false);
 
 function LiveSites() {
   return (
@@ -459,12 +416,12 @@ function LiveSites() {
         <p>{LIVE_SITES.length} sites — tap one to open it</p>
       </div>
       <Rail label="Live sites, scroll sideways" className="badges">
-        {LIVE_SITES.map((site) => (
+        {LIVE_SITES.map((site, i) => (
           <li key={site.url} className="badge-slot">
             <a href={site.url} target="_blank" rel="noopener noreferrer" className="badge">
               {site.sticker && <span className="sticker">{site.sticker}</span>}
-              <span className="badge-pic">
-                <img src={site.art} alt="" width="700" height="700" loading="lazy" decoding="async" />
+              <span className="badge-pic badge-soft" style={{ background: SOFT[i % SOFT.length] }} aria-hidden="true">
+                <span className="badge-letter">{site.name[0]}</span>
                 <span className="badge-go" aria-hidden="true">
                   ↗
                 </span>
@@ -483,22 +440,6 @@ function LiveSites() {
   );
 }
 
-function Ads() {
-  return (
-    <section className="wrap band" aria-labelledby="ads-title">
-      <BandHead n="05" title="Ad campaigns" id="ads-title" note="Concept brands." />
-      <AdBoard />
-      <div className="band-end">
-        <p>
-          From <span className="w-tomato">KSh {AD_TIERS[0].price}</span> a poster.
-        </p>
-        <Link to="/ads" className="act">
-          All ads <span aria-hidden="true">→</span>
-        </Link>
-      </div>
-    </section>
-  );
-}
 
 /* Every kind of site we build, as a wall of cards in mixed sizes. */
 const TYPE_TONES = ["t-blue", "t-pink", "t-lilac", "t-ink", "t-tomato", "t-green", "t-lilac", "t-pink", "t-tomato", "t-ink", "t-blue"];
@@ -596,7 +537,7 @@ function Letters() {
 function Prices() {
   return (
     <section className="wrap band" aria-labelledby="prices-title">
-      <BandHead n="06" title="Prices" id="prices-title" note={`Until ${OFFER_ENDS}.`} />
+      <BandHead n="04" title="Prices" id="prices-title" note={`Until ${OFFER_ENDS}.`} />
       <PriceRows />
       <p className="own">
         <span className="w-blue">{OWNERSHIP.ours}</span> {OWNERSHIP.theirs}
@@ -614,33 +555,12 @@ function Prices() {
 function HowItWorks() {
   return (
     <section className="wrap band" aria-labelledby="how-title">
-      <BandHead n="07" title="How it works" id="how-title" note="60% to start, 40% at launch." />
+      <BandHead n="05" title="How it works" id="how-title" note="60% to start, 40% at launch." />
       <Steps />
     </section>
   );
 }
 
-/* Graphic design & branding: written on the page like the emails list —
-   the name heavy, one thin line, the starting price. */
-function Design() {
-  return (
-    <section id="design" className="wrap band" aria-labelledby="design-title">
-      <BandHead n="04" title="Design & branding" id="design-title" note="Logos, print and everything with your name on it." />
-      <ul className="mails design-list">
-        {DESIGN.map((d) => (
-          <li key={d.key} className="mail" data-reveal>
-            <h3>{d.name}</h3>
-            <p>{d.blurb}</p>
-            <Link to={`/order?p=${d.key}`} className="design-price">
-              from KSh {d.from.toLocaleString("en-US")}
-              {d.unit ? ` ${d.unit}` : ""} →
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
 
 /* Questions people ask before they start. */
 const FAQ = [
@@ -655,7 +575,7 @@ const FAQ = [
 function Faq() {
   return (
     <section className="wrap band" aria-labelledby="faq-title">
-      <BandHead n="08" title="Questions" id="faq-title" note="Asked before almost every project." />
+      <BandHead n="06" title="Questions" id="faq-title" note="Asked before almost every project." />
       <div className="faq">
         {FAQ.map(([q, a], i) => (
           <details key={q} className="faq-item" open={i === 0}>
@@ -679,12 +599,10 @@ export default function Home() {
       <ClientWork />
       <WhatWeBuild />
       <Emails />
-      <Design />
-      <Ads />
       <Prices />
       <HowItWorks />
       <Faq />
-      <Contact n="09" />
+      <Contact n="07" />
     </>
   );
 }

@@ -654,14 +654,14 @@ export const OWNERSHIP = {
 /* Graphic design and branding. Starting prices — set by Tessy, change them
    here and they change everywhere (home, Prices, Services menu, Order). */
 export const DESIGN = [
-  { key: "logo", name: "Logo design", icon: "pen", from: 3500, blurb: "Your logo in colour, black and white, and as an app icon." },
-  { key: "brandkit", name: "Brand kit", icon: "star", from: 12000, blurb: "Logo, colours, fonts, rules and ready-made templates." },
-  { key: "flyer", name: "Flyers & brochures", icon: "image", from: 1500, unit: "a side", blurb: "Print-ready at any size, with bleed." },
-  { key: "profile", name: "Company profile", icon: "book", from: 8000, blurb: "Up to 12 pages, for print and PDF." },
-  { key: "cards", name: "Business cards & stationery", icon: "tag", from: 1500, blurb: "Cards, letterhead and an email signature." },
-  { key: "packaging", name: "Packaging & labels", icon: "bag", from: 4000, blurb: "Labels, boxes and stickers for your product." },
-  { key: "event", name: "Event branding", icon: "flame", from: 6000, blurb: "Banner, roll-up, backdrop and badges." },
-  { key: "seo", name: "SEO & Google setup", icon: "search", from: 8000, blurb: "Google Business profile, page titles, sitemap, Search Console." },
+  { key: "logo", name: "Logo design", icon: "pen", from: 3500, blurb: "Your logo in colour, black and white, and as an app icon.", kinds: ["Wordmark", "Icon", "Badge", "Monogram", "Mascot", "Refresh my old logo"] },
+  { key: "brandkit", name: "Brand kit", icon: "star", from: 12000, blurb: "Logo, colours, fonts, rules and ready-made templates.", kinds: ["Colours & fonts", "Brand rules PDF", "Social templates", "Full kit"] },
+  { key: "flyer", name: "Flyers & brochures", icon: "image", from: 1500, unit: "a side", blurb: "Print-ready at any size, with bleed.", kinds: ["A5 flyer", "A4 poster", "Trifold brochure", "Menu", "Price list"] },
+  { key: "profile", name: "Company profile", icon: "book", from: 8000, blurb: "Up to 12 pages, for print and PDF.", kinds: ["Print booklet", "PDF", "Pitch deck", "Catalogue"] },
+  { key: "cards", name: "Business cards & stationery", icon: "tag", from: 1500, blurb: "Cards, letterhead and an email signature.", kinds: ["Business cards", "Letterhead", "Email signature", "ID badges", "Invoice & receipt"] },
+  { key: "packaging", name: "Packaging & labels", icon: "bag", from: 4000, blurb: "Labels, boxes and stickers for your product.", kinds: ["Jar & bottle labels", "Boxes", "Stickers", "Bags", "Hang tags"] },
+  { key: "event", name: "Event branding", icon: "flame", from: 6000, blurb: "Banner, roll-up, backdrop and badges.", kinds: ["Roll-up banner", "Backdrop", "Badges", "Tickets", "Event posters"] },
+  { key: "seo", name: "SEO & Google setup", icon: "search", from: 8000, blurb: "Google Business profile, page titles, sitemap, Search Console.", kinds: ["Google Business profile", "Google Maps pin", "Search Console", "Page titles"] },
 ];
 
 export const PACKAGES = [

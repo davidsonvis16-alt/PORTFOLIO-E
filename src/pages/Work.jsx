@@ -1,6 +1,9 @@
 import { CASE_META, CASE_STUDIES, OTHER_BUILDS } from "../data";
 import LIVE from "../live.json";
-import { Mounted, BlockText } from "../ui";
+import { Link } from "react-router-dom";
+import { Mounted, BlockText, BandHead } from "../ui";
+import { DesignShow } from "../designShow";
+import { AdBoard } from "../adBoard";
 
 /* Every site we've built, as one list. Each row shows what it is, its
    address, and whether it answered when we last checked
@@ -24,10 +27,15 @@ export default function Work() {
           <BlockText text="Work" />
         </h1>
         <Mounted set="work" className="page-art rise" />
-        <p className="page-sub rise">Every site we've built.</p>
+        <p className="page-sub rise">Sites, design and ads.</p>
+        <nav className="jump rise" aria-label="Jump to">
+          <a href="#sites" className="pill-link">Sites</a>
+          <a href="#design" className="pill-link">Design & branding</a>
+          <a href="#ads" className="pill-link">Ads</a>
+        </nav>
       </section>
 
-      <section className="wrap index" aria-label="All projects">
+      <section id="sites" className="wrap index" aria-label="All sites">
         <ul className="index-list">
           {ROWS.map((r) => (
             <li key={r.title}>
@@ -54,6 +62,21 @@ export default function Work() {
         </ul>
       </section>
 
+      <section id="design" className="wrap band" aria-labelledby="design-title">
+        <BandHead n="02" title="Design & branding" id="design-title" note="Tap what you want, or describe it." />
+        <DesignShow />
+      </section>
+
+      <section id="ads" className="wrap band" aria-labelledby="ads-title">
+        <BandHead n="03" title="Ad campaigns" id="ads-title" note="Concept brands." />
+        <AdBoard />
+        <div className="band-end">
+          <p>Every poster, campaign by campaign.</p>
+          <Link to="/ads" className="act">
+            All ads <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
     </>
   );
 }

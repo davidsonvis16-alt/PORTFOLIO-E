@@ -135,7 +135,7 @@ function OrderForm({ cart }) {
     colours: ["#2433ff", "#111111", "#ffffff"],
     logoColours: false,
     references: "",
-    details: "",
+    details: new URLSearchParams(window.location.search).get("want")?.slice(0, 3000) || "",
     deadline: DEADLINES[1],
     files: [],
     company: "",
