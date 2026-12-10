@@ -327,7 +327,7 @@ export default function Order() {
         <h1 id="order-title" className="page-title rise">
           <BlockText text="Order" />
         </h1>
-        <img className="page-art page-photo rise" src="/work/pages/order.jpg" alt="A designer working late in a studio" width="900" height="900" decoding="async" />
+        <img className="page-art page-photo rise" src="/work/pages/account.jpg" alt="A desk with a laptop in red light" width="900" height="900" decoding="async" />
         <p className="page-sub rise">Pick, send, get a fixed price.</p>
       </section>
       <section className="wrap order">

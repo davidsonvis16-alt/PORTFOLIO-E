@@ -2,6 +2,7 @@ import { AD_BUNDLE, AD_TERMS, DESIGN, MARKETING, OFFER_ENDS, mailLink } from "..
 import { AdRows, PriceRows, Steps } from "../blocks";
 import { Link } from "react-router-dom";
 import { PayMethods, SecHead, BlockText } from "../ui";
+import { Emails, Faq } from "../sections";
 
 export default function Rates() {
   return (
@@ -18,7 +19,9 @@ export default function Rates() {
           <a href="#ads" className="pill-link">Ad design</a>
           <a href="#design" className="pill-link">Design & branding</a>
           <a href="#marketing" className="pill-link">Marketing</a>
+          <a href="#emails" className="pill-link">Emails</a>
           <a href="#paying" className="pill-link">Paying</a>
+          <a href="#faq" className="pill-link">Questions</a>
         </nav>
       </section>
 
@@ -71,8 +74,10 @@ export default function Rates() {
         </ul>
       </section>
 
+      <Emails />
+
       <section id="paying" className="wrap sec" aria-labelledby="paying-title">
-        <SecHead n="05" title="How paying works" id="paying-title" note="60% to start, 40% at launch. Domain and database are yours." />
+        <SecHead n="06" title="How paying works" id="paying-title" note="60% to start, 40% at launch. Domain and database are yours." />
         <Steps />
         <div className="pay-strip">
           <PayMethods />
@@ -81,6 +86,8 @@ export default function Rates() {
           </Link>
         </div>
       </section>
+
+      <Faq />
     </>
   );
 }

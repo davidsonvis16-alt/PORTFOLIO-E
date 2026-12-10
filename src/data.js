@@ -675,6 +675,15 @@ export const MARKETING = [
   { key: "plan", name: "Marketing plan", icon: "star", from: 8000, blurb: "Who to reach, where, what to post, and a monthly budget." },
 ];
 
+/* The five things we do: Home's list and the Services menu. */
+export const WHAT_WE_DO = [
+  { name: "Websites", line: "Business sites, shops, bookings and schools.", to: "/rates#sites", icon: "home" },
+  { name: "Apps & tools", line: "Platforms, dashboards and WhatsApp automation.", to: "/order", icon: "device" },
+  { name: "Design & branding", line: "Logos, brand kits, print and packaging.", to: "/work#design", icon: "pen" },
+  { name: "Ads", line: "Posters and campaigns for social.", to: "/ads", icon: "image" },
+  { name: "Marketing", line: "We run your socials and paid ads.", to: "/rates#marketing", icon: "heart" },
+];
+
 export const PACKAGES = [
   { key: "business", group: "Websites", name: "Business site", icon: "home", from: 30000, blurb: "Who you are, what you sell, where to find you." },
   { key: "restaurant", group: "Websites", name: "Restaurant site", icon: "utensils", from: 30000, blurb: "Menu, photos, location and WhatsApp orders." },

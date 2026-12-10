@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { CASE_META, CASE_STUDIES, FACTS, LOCATION, MARKETING, OFFER_ENDS, OTHER_BUILDS, OWNERSHIP, PLACEHOLDER, PRICING_TIERS, SITE_TYPES, phone, mailLink } from "../data";
-import { Contact, PriceRows, Steps } from "../blocks";
+import { CASE_META, CASE_STUDIES, FACTS, LOCATION, OFFER_ENDS, OTHER_BUILDS, PLACEHOLDER, PRICING_TIERS, WHAT_WE_DO, phone, mailLink } from "../data";
+import { Contact, Steps } from "../blocks";
 import LIVE from "../live.json";
-import { BandHead, BlockText, Mark, Mounted, Placeholder } from "../ui";
+import { BandHead, BlockText, Mounted, Placeholder } from "../ui";
 
 /* White page, black type. Colour lives in two places only: the cards, each
    in its own tone, and a few words. Cards change size and orientation as
@@ -118,13 +118,6 @@ function Typewriter() {
 
 /* Top of the page: a real photo of the work — someone designing, not a
    banner. Sharp edges, no box, nothing written on it. */
-function Studio() {
-  return (
-    <section className="wrap studio" aria-label="Our studio">
-      <img src="/work/m/studio.jpg" alt="A designer working on her laptop in a neon-lit studio" width="2000" height="1334" fetchPriority="high" decoding="async" />
-    </section>
-  );
-}
 
 /* Under the hero: what we make, drawn by hand on four soft squares of paper
    stuck to the page — the same paper as the client cards. */
@@ -197,8 +190,11 @@ function Mosaic() {
         <b>Websites &amp; apps</b>
       </span>
       <span className="mo mo-person">
-        <img src="/work/m/hero-cut.webp" alt="" width="700" height="1172" fetchPriority="high" decoding="async" />
-        <span className="sticker mo-sticker">Fixed prices</span>
+        <b className="mo-big">
+          Fixed
+          <br />
+          prices<span className="dot">.</span>
+        </b>
       </span>
       <span className="mo mo-soft">
         <svg viewBox="0 0 120 120">
@@ -457,111 +453,19 @@ function LiveSites() {
 
 
 /* Every kind of site we build, as a wall of cards in mixed sizes. */
-const TYPE_TONES = ["t-blue", "t-pink", "t-lilac", "t-ink", "t-tomato", "t-green", "t-lilac", "t-pink", "t-tomato", "t-ink", "t-blue"];
 
-function WhatWeBuild() {
+
+function WhatWeDo() {
   return (
     <section id="build" className="wrap band" aria-labelledby="build-title">
-      <BandHead n="02" title="What we build" id="build-title" note="Websites, apps and tools." />
-      <ul className="types">
-        {SITE_TYPES.map((t, i) => (
-          <li key={t.name} className={`type ${t.size ?? ""} ${TYPE_TONES[i % TYPE_TONES.length]}`} data-reveal>
-            <span className="type-n">{String(i + 1).padStart(2, "0")}</span>
-            <h3>{t.name}</h3>
-            <p>{t.body}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-/* Emails a business sends its own customers: the name in heavy black, then a
-   small thin line on what it means. */
-const EMAILS = [
-  ["Order confirmations", "What they bought, the total, when it arrives."],
-  ["Receipts & invoices", "With your logo, after every payment."],
-  ["Payment reminders", "Days before it's due, with a Pay button."],
-  ["Booking reminders", "The day before, so fewer no-shows."],
-  ["Offers & news", "Sales and new menus, to people who said yes."],
-  ["Your own address", "hello@yourbusiness.co.ke, not a Gmail."],
-];
-
-function Emails() {
-  return (
-    <section id="emails" className="wrap band" aria-labelledby="emails-title">
-      <BandHead n="03" title="Emails to your customers" id="emails-title" note="Sent by your site, with your logo." />
-      <ul className="mails">
-        {EMAILS.map(([name, body]) => (
-          <li key={name} className="mail" data-reveal>
-            <h3>{name}</h3>
-            <p>{body}</p>
-          </li>
-        ))}
-      </ul>
-      <Letters />
-    </section>
-  );
-}
-
-/* Our own three, shrunk onto the page: what a client actually gets. */
-const LETTERS = [
-  { kind: "Reminder", title: "Due in 5 days", rows: [["Service", "Website upkeep"], ["Due", "Fri 11 Dec"]], total: ["Amount", "KSh 3,000"], end: "pay" },
-  { kind: "Invoice", no: "INV-3F9A2C", title: "Invoice", rows: [["Website — deposit", "KSh 12,500"], ["Due", "Sun 13 Dec"]], total: ["Total", "KSh 12,500"], end: "pay" },
-  { kind: "Receipt", no: "RCT-T83920", title: "Payment received", rows: [["Method", "M-Pesa"], ["Paid", "Sun 6 Dec"]], total: ["Total paid", "KSh 12,500"], end: "stamp" },
-];
-
-function Letters() {
-  return (
-    <div className="letters" aria-label="Our reminder, invoice and receipt emails">
-      {LETTERS.map((l) => (
-        <article key={l.kind} className="letter" data-reveal>
-          <header>
-            <Mark />
-            <span>
-              {l.kind}
-              {l.no && <b>{l.no}</b>}
-            </span>
-          </header>
-          <h3>
-            {l.title}
-            <span className="dot">.</span>
-          </h3>
-          <dl>
-            {l.rows.map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-            <div className="letter-total">
-              <dt>{l.total[0]}</dt>
-              <dd>{l.total[1]}</dd>
-            </div>
-          </dl>
-          {l.end === "pay" ? <span className="letter-pay">Pay {l.total[1]} →</span> : <span className="letter-stamp">PAID</span>}
-          <p className="letter-sign">
-            — <b>Tessy</b>
-          </p>
-        </article>
-      ))}
-    </div>
-  );
-}
-
-/* Running it for them: written on the page like the emails list. */
-function Marketing() {
-  return (
-    <section id="marketing" className="wrap band" aria-labelledby="marketing-title">
-      <BandHead n="04" title="Marketing" id="marketing-title" note="We run it for you." />
-      <ul className="mails">
-        {MARKETING.map((d) => (
-          <li key={d.key} className="mail" data-reveal>
-            <h3>{d.name}</h3>
-            <p>{d.blurb}</p>
-            <Link to={`/order?p=${d.key}`} className="design-price">
-              from KSh {d.from.toLocaleString("en-US")}
-              {d.unit ? ` ${d.unit}` : ""} →
+      <BandHead n="02" title="What we do" id="build-title" note="Pick one, or all of it." />
+      <ul className="does">
+        {WHAT_WE_DO.map(({ name, line, to }) => (
+          <li key={name} data-reveal>
+            <Link to={to} className="do-row">
+              <b>{name}</b>
+              <span>{line}</span>
+              <span className="do-go" aria-hidden="true">→</span>
             </Link>
           </li>
         ))}
@@ -570,28 +474,10 @@ function Marketing() {
   );
 }
 
-function Prices() {
-  return (
-    <section className="wrap band" aria-labelledby="prices-title">
-      <BandHead n="05" title="Prices" id="prices-title" note={`Until ${OFFER_ENDS}.`} />
-      <PriceRows />
-      <p className="own">
-        <span className="w-blue">{OWNERSHIP.ours}</span> {OWNERSHIP.theirs}
-      </p>
-      <div className="band-end">
-        <p>Bigger project? Priced to the job.</p>
-        <Link to="/rates" className="act">
-          All prices <span aria-hidden="true">→</span>
-        </Link>
-      </div>
-    </section>
-  );
-}
-
 function HowItWorks() {
   return (
     <section className="wrap band" aria-labelledby="how-title">
-      <BandHead n="06" title="How it works" id="how-title" note="60% to start, 40% at launch." />
+      <BandHead n="03" title="How it works" id="how-title" note="60% to start, 40% at launch." />
       <Steps />
     </section>
   );
@@ -599,47 +485,14 @@ function HowItWorks() {
 
 
 /* Questions people ask before they start. */
-const FAQ = [
-  ["Do I own my website?", "Yes. The domain, the database and the content are in your name. We host the site and keep it running."],
-  ["How long does it take?", "A landing page in about a week. Bigger sites, shops and apps take two to four weeks — you get a date before we start."],
-  ["How do I pay?", "M-Pesa, Airtel Money or card. 60% to start and 40% at launch, at a fixed price agreed first."],
-  ["Can you change my site later?", "Yes. Small changes are part of the monthly upkeep; bigger additions are priced before we do them."],
-  ["Do you work outside Nairobi?", "All over Kenya. Everything happens by email, calls and M-Pesa, so where you are doesn't matter."],
-  ["Can you do my logo and posters too?", "Yes — logos, brand kits, flyers, company profiles, packaging and ad posters, from KSh 1,000."],
-];
-
-function Faq() {
-  return (
-    <section className="wrap band" aria-labelledby="faq-title">
-      <BandHead n="07" title="Questions" id="faq-title" note="Asked before almost every project." />
-      <div className="faq">
-        {FAQ.map(([q, a], i) => (
-          <details key={q} className="faq-item" open={i === 0}>
-            <summary>
-              {q}
-              <span className="faq-plus" aria-hidden="true" />
-            </summary>
-            <p>{a}</p>
-          </details>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 export default function Home() {
   return (
     <>
-      <Studio />
       <Hero />
       <ClientWork />
-      <WhatWeBuild />
-      <Emails />
-      <Marketing />
-      <Prices />
+      <WhatWeDo />
       <HowItWorks />
-      <Faq />
-      <Contact n="08" />
+      <Contact n="04" />
     </>
   );
 }

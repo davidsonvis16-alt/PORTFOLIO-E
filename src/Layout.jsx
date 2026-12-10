@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { useRevealAll } from "./tokens";
-import { EMAIL, LINE, PACKAGES, SITE_NAV, mailLink } from "./data";
+import { EMAIL, LINE, WHAT_WE_DO, SITE_NAV, mailLink } from "./data";
 import { BlockText, HashLink, Icon, Mark } from "./ui";
 import { useCart } from "./cart";
 import { Search } from "./Search";
@@ -11,7 +11,6 @@ import { useSession } from "./supabase";
    links with an icon, a name and one line each, and a coloured card on the
    right that starts an order. Each link opens the order page with that
    package already in the cart. */
-const MEGA_GROUPS = ["Websites", "Platforms & apps", "Ads", "Design & branding", "Marketing"];
 
 function ServicesMenu({ open, onClose }) {
   return (
@@ -21,33 +20,24 @@ function ServicesMenu({ open, onClose }) {
       hidden={!open}
     >
       <div className="mega-panel">
-        {MEGA_GROUPS.map((g) => (
-          <div key={g} className="mega-col">
-            <p className="mega-title">{g}</p>
-            <ul>
-              {PACKAGES.filter((p) => p.group === g).map((p) => (
-                <li key={p.key}>
-                  <Link
-                    to={`/order?p=${p.key}`}
-                    className="mega-link"
-                    onClick={onClose}
-                  >
-                    <span className="mega-ic">
-                      <Icon name={p.icon} />
-                    </span>
-                    <span className="mega-text">
-                      <b>{p.name}</b>
-                      <span>{p.blurb}</span>
-                    </span>
-                    <span className="mega-go" aria-hidden="true">
-                      →
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <ul className="mega-col mega-five">
+          {WHAT_WE_DO.map((sv) => (
+            <li key={sv.name}>
+              <Link to={sv.to} className="mega-link" onClick={onClose}>
+                <span className="mega-ic">
+                  <Icon name={sv.icon} />
+                </span>
+                <span className="mega-text">
+                  <b>{sv.name}</b>
+                  <span>{sv.line}</span>
+                </span>
+                <span className="mega-go" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
         <Link to="/order" className="mega-card t-ink" onClick={onClose}>
           <span className="mega-card-k">Build your order</span>
           <b>Pick a package, send it.</b>
