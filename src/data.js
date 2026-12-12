@@ -608,6 +608,21 @@ export const SITE_NAV = [
 ];
 
 /* Where each client is and what kind of business it is. */
+/* Client logos as round badges. BakeMart and Aspire are their own logos;
+   Fidel's and Global Mogul's we designed. */
+export const CLIENT_BADGES = [
+  { name: "BakeMart", logo: "/work/logos/bakemart.webp", url: "https://bakemart.co.ke" },
+  { name: "Fidel Castrol", logo: "/work/logos/fidel.svg", url: "https://fidelc.vercel.app/" },
+  { name: "Global Mogul", logo: "/work/logos/global-mogul.svg", url: "https://global-mogul.vercel.app/" },
+  { name: "Aspire", logo: "/work/logos/aspire.webp", url: "https://aspiresafetyhygienesolutions.co.ke/" },
+];
+
+/* Approved by Fidel Castro (2026-12-12). */
+export const REVIEWS = [
+  { who: "Fidel Castro", for: "Fidel Castrol", dp: "/work/logos/fidel.svg", stars: 5, quote: "Tessy built my coaching site fast and it looks professional. Students and partners find me in one place now." },
+  { who: "Fidel Castro", for: "Global Mogul", dp: "/work/logos/global-mogul.svg", stars: 5, quote: "The book, the talks and the marketplace finally live in one clean site. It works great on a phone." },
+];
+
 export const CASE_META = {
   "BakeMart Coffee House": { sector: "Coffee house", location: "Nakuru" },
   "Global Mogul": { sector: "Founder & author", location: PLACEHOLDER },

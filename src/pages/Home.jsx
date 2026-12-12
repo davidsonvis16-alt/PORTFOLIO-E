@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { CASE_META, CASE_STUDIES, FACTS, LOCATION, OFFER_ENDS, OTHER_BUILDS, PLACEHOLDER, PRICING_TIERS, WHAT_WE_DO, phone, mailLink } from "../data";
+import { CLIENT_BADGES, REVIEWS, CASE_META, CASE_STUDIES, FACTS, LOCATION, OFFER_ENDS, OTHER_BUILDS, PLACEHOLDER, PRICING_TIERS, WHAT_WE_DO, phone, mailLink } from "../data";
 import { Contact, Steps } from "../blocks";
 import LIVE from "../live.json";
 import { BandHead, BlockText, Mounted, Placeholder } from "../ui";
@@ -326,6 +326,41 @@ function Case({ s, i }) {
   );
 }
 
+/* Client logos as round badges, then what they said, each with a DP. */
+function Clients() {
+  return (
+    <div className="clients">
+      <ul className="client-badges" aria-label="Clients">
+        {CLIENT_BADGES.map((c) => (
+          <li key={c.name}>
+            <a href={c.url} target="_blank" rel="noopener noreferrer" className="client-badge">
+              <img src={c.logo} alt="" width="120" height="120" loading="lazy" decoding="async" />
+              <span>{c.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <ul className="reviews">
+        {REVIEWS.map((r) => (
+          <li key={r.for} className="review" data-reveal>
+            <span className="review-stars" role="img" aria-label={`${r.stars} out of 5 stars`}>
+              {"★".repeat(r.stars)}
+            </span>
+            <blockquote>“{r.quote}”</blockquote>
+            <div className="review-who">
+              <img src={r.dp} alt="" width="48" height="48" loading="lazy" />
+              <span>
+                <b>{r.who}</b>
+                {r.for}
+              </span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function ClientWork() {
   return (
     <section id="work" className="wrap band" aria-labelledby="work-title">
@@ -335,6 +370,7 @@ function ClientWork() {
           <Case key={s.n} s={s} i={i} />
         ))}
       </ul>
+      <Clients />
       <LiveSites />
       <div className="band-end">
         <p>
