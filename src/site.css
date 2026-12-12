@@ -1198,3 +1198,4 @@ html[data-theme="dark"] img { filter: none; }
 .hdr-sticker { display: block; height: 64px; width: auto; margin: -12px 0; transition: transform .35s var(--ease); }
 .hdr-logo:hover .hdr-sticker { transform: rotate(-3deg) scale(1.04); }
 @media (max-width: 900px) { .hdr-sticker { height: 52px; margin: -10px 0; } }
+.foot-logo:hover .hdr-sticker { transform: rotate(-3deg) scale(1.04); }

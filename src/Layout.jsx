@@ -2,7 +2,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { useRevealAll } from "./tokens";
 import { EMAIL, LINE, WHAT_WE_DO, SITE_NAV, mailLink } from "./data";
-import { BlockText, HashLink, Icon, Mark } from "./ui";
+import { BlockText, HashLink, Icon } from "./ui";
 import { useCart } from "./cart";
 import { Search } from "./Search";
 import { useSession } from "./supabase";
@@ -285,8 +285,8 @@ function Footer() {
   return (
     <footer className="foot">
       <div className="wrap foot-row">
-        <Link to="/" aria-label="Tessy — home">
-          <Mark />
+        <Link to="/" aria-label="Tessy — home" className="foot-logo">
+          <img className="hdr-sticker" src="/brand/tessy-sticker.svg" alt="Tessy" width="160" height="80" loading="lazy" />
         </Link>
         <p className="foot-tag">{LINE}</p>
         <nav className="foot-links" aria-label="Contact">
