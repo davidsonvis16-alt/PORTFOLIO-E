@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/* Tessy portal: white page, black heavy type, one pink. Cards are sharp;
+   only pills (buttons, chips) and chat bubbles are round. */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --color-ink: #111111;
+  --color-sub: #6b6b67;
+  --color-faint: #9a9a95;
+  --color-line: #e8e8e3;
+  --color-paper: #ffffff;
+  --color-soft: #f4f4f0;
+  --color-pink: #e0479e;
+  --color-pink-soft: #fde7f2;
+  --color-online: #1f9d55;
+  --color-danger: #c2341c;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); letter-spacing: -0.011em; }
+::selection { background: var(--color-pink); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-pink); outline-offset: 2px; }
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
+
+/* Message enters */
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.22s ease-out both; }
+
+@keyframes dots { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+.typing-dot { animation: dots 1.2s infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
