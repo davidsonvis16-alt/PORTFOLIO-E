@@ -191,7 +191,7 @@ function Header() {
           aria-label="Tessy — home"
           onClick={close}
         >
-          <Mark />
+          <img className="hdr-sticker" src="/brand/tessy-sticker.svg" alt="Tessy" width="160" height="80" />
         </Link>
         <div className="hdr-end">
           <ThemeToggle />

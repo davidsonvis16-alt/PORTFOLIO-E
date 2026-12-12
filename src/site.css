@@ -1193,3 +1193,8 @@ html[data-theme="dark"] img { filter: none; }
 .review-who span { display: flex; flex-direction: column; font-size: 12.5px; font-weight: 300; color: var(--sub); }
 .review-who b { font-size: 14px; font-weight: 800; color: var(--ink); }
 @media (max-width: 640px) { .client-badges { gap: 20px 22px; justify-content: space-between; } .client-badge img { width: 68px; height: 68px; } .client-badge span { font-size: 11px; } .reviews { grid-template-columns: 1fr; gap: 36px; } }
+
+/* Header logo: the pink TESSY sticker. */
+.hdr-sticker { display: block; height: 64px; width: auto; margin: -12px 0; transition: transform .35s var(--ease); }
+.hdr-logo:hover .hdr-sticker { transform: rotate(-3deg) scale(1.04); }
+@media (max-width: 900px) { .hdr-sticker { height: 52px; margin: -10px 0; } }
