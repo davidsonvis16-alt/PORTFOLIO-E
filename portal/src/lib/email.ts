@@ -10,7 +10,7 @@ export function letter({ heading, body, button, href }: { heading: string; body:
   return `<!doctype html><html><body style="margin:0;background:#fff">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:40px 22px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;font-family:Inter,Helvetica,Arial,sans-serif;color:#111">
-<tr><td style="padding-bottom:36px"><img src="https://tessy.co.ke/email/tessy.png" width="131" height="26" alt="TESSY" style="display:block;border:0"></td></tr>
+<tr><td style="padding-bottom:36px"><img src="https://tessy.co.ke/email/tessy-sticker.png" width="160" height="68" alt="TESSY" style="display:block;border:0"></td></tr>
 <tr><td style="font-size:34px;font-weight:900;letter-spacing:-1px;line-height:1.08;padding-bottom:14px">${esc(heading)}<span style="color:#e0479e">.</span></td></tr>
 <tr><td style="font-size:15px;font-weight:300;line-height:1.65;color:#333;padding-bottom:28px">${body}</td></tr>
 <tr><td style="padding-bottom:34px"><a href="${esc(href)}" style="display:inline-block;background:#111;color:#fff;text-decoration:none;font-size:15px;font-weight:800;padding:14px 28px;border-radius:999px">${esc(button)} &rarr;</a></td></tr>

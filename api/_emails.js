@@ -54,7 +54,7 @@ function letter({ kind, number, date, to, body, note, preheader }) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td align="center" style="padding:40px 22px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
   <tr><td style="padding:0 0 44px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-    <td valign="top"><a href="${SITE}"><img src="${SITE}/email/tessy.png" width="131" height="26" alt="TESSY" style="display:block;border:0"></a></td>
+    <td valign="top"><a href="${SITE}"><img src="${SITE}/email/tessy-sticker.png" width="160" height="68" alt="TESSY" style="display:block;border:0"></a></td>
     <td valign="top" align="right" style="font-family:${FONT};font-size:11px;font-weight:300;line-height:1.6;color:#666;text-transform:uppercase;letter-spacing:1.2px">${esc(kind)}${number ? `<br><b style="font-weight:800;color:#000">${esc(number)}</b>` : ""}<br>${esc(day(date || Date.now()))}</td>
   </tr></table></td></tr>
   ${to ? `<tr><td style="font-family:${FONT};font-size:12px;font-weight:300;line-height:1.6;color:#666;padding:0 0 26px"><span style="text-transform:uppercase;letter-spacing:1.2px">To</span><br><b style="font-weight:700;color:#000;font-size:14px">${esc(to.name || to.email)}</b>${to.business ? `<br>${esc(to.business)}` : ""}</td></tr>` : ""}
