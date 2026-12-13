@@ -194,6 +194,19 @@ export const OTHER_BUILDS = [
     year: "2026",
     demo: "https://kijani-kafe.vercel.app/",
     img: "/work/kijani.jpg",
+  },  {
+    title: "Abdulbaqee Gold",
+    addons: ["catalogue", "ordering", "accounts"],
+    icon: "star",
+    group: "shop",
+    tier: "custom",
+    tierWhy: "a jewellery shop with live gold rates, categories, a wishlist and viewings",
+    kind: "Gold & jewellery · Shop",
+    desc: "A Lagos gold house: jewellery, chains, watches and bars priced off today's gold rate, with sell & swap, verification and viewings by appointment.",
+    stack: "React · Vite",
+    year: "2026",
+    demo: "https://abdulbaqee-gold.vercel.app/",
+    img: "/work/gold.jpg",
   },
 ];
 

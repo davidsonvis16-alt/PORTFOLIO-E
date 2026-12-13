@@ -448,6 +448,7 @@ const COVERS = {
   Petal: ["petal", "Renoir"],
   Haven: ["haven", "Van Gogh"],
   "Kijani Kafe": ["kijani", "Monet"],
+  "Abdulbaqee Gold": ["gold", ""],
 };
 const cover = (name, img) => (COVERS[name] ? { art: `/work/art/${COVERS[name][0]}.jpg`, artist: COVERS[name][1] } : { art: phone(img), artist: "" });
 const LIVE_SITES = [
