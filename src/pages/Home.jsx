@@ -22,95 +22,42 @@ const WHO = [
   ["trainers", "w-pink"],
 ];
 
-/* The headline types itself out once like a typewriter: black up to "for",
-   the coloured word in its own colour, then "all over Kenya." After the full
-   stop the sentence stays, and only the coloured word changes — turning
-   over to the next one every couple of seconds. */
+/* The headline is all there from the first frame. Only the coloured word
+   changes, turning over every couple of seconds, inside a box as wide as the
+   widest word, so nothing around it ever moves. */
 const PRE = "Websites, apps, emails and ads for ";
 const SUF = "all over Kenya.";
-const LONGEST = WHO.reduce((a, [w]) => (w.length > a.length ? w : a), "");
 
 function Typewriter() {
   const calm = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const [i, setI] = useState(0);
-  const [n, setN] = useState(calm ? Infinity : 0);
-  const [phase, setPhase] = useState("type");
   const [flipped, setFlipped] = useState(false);
-  // Wait for the intro screen to lift, so the first line is typed in view.
-  const [ready, setReady] = useState(() => typeof document === "undefined" || !document.documentElement.classList.contains("intro"));
   useEffect(() => {
-    if (ready) return;
-    const t = setInterval(() => !document.documentElement.classList.contains("intro") && setReady(true), 100);
+    if (calm) return;
+    const t = setInterval(() => {
+      setI((k) => (k + 1) % WHO.length);
+      setFlipped(true);
+    }, 2400);
     return () => clearInterval(t);
-  }, [ready]);
+  }, [calm]);
   const [word, tone] = WHO[i];
-  const end = PRE.length + word.length + SUF.length;
-
-  useEffect(() => {
-    if (calm || !ready) return;
-    let t;
-    if (phase === "type") {
-      if (n < end) t = setTimeout(() => setN(n + 1), 55);
-      else t = setTimeout(() => setPhase("done"), 600);
-    } else {
-      // Typed once. From here only the coloured word changes, turning over.
-      t = setTimeout(() => {
-        setI((k) => (k + 1) % WHO.length);
-        setFlipped(true);
-      }, 2200);
-    }
-    return () => clearTimeout(t);
-  }, [n, phase, end, i, calm, ready]);
-
-  if (calm || phase === "done") {
-    return (
-      <>
-        <span className="sr">Websites, apps, emails and ads for businesses, schools, restaurants, churches, clinics, NGOs, shops and trainers, all over Kenya.</span>
-        <span aria-hidden="true">
-          {PRE}
-          <span className="turn">
-            <span key={word} className={`turn-word block-word ${flipped ? "is-turning" : ""} ${tone}`}>
-              <BlockText text={word} dot={false} />
-            </span>
-          </span>
-          <span className="hero-line2">{SUF}</span>
-        </span>
-      </>
-    );
-  }
-
-  const a = Math.min(n, PRE.length);
-  const b = Math.max(0, Math.min(n - PRE.length, word.length));
-  const c = Math.max(0, n - PRE.length - word.length);
-  const caret = !calm && <span className="tw-caret" />;
 
   return (
     <>
       <span className="sr">Websites, apps, emails and ads for businesses, schools, restaurants, churches, clinics, NGOs, shops and trainers, all over Kenya.</span>
-      <span className="tw" aria-hidden="true">
-        <span className="tw-ghost">
-          {PRE}
-          <span className="block-word">
-            <BlockText text={LONGEST} dot={false} />
+      <span aria-hidden="true">
+        {PRE}
+        <span className="turn">
+          {WHO.map(([w]) => (
+            <span key={`g-${w}`} className="turn-ghost block-word">
+              <BlockText text={w} dot={false} />
+            </span>
+          ))}
+          <span key={word} className={`turn-word block-word ${flipped ? "is-turning" : ""} ${tone}`}>
+            <BlockText text={word} dot={false} />
           </span>
-          <span className="hero-line2">{SUF}</span>
         </span>
-        <span className="tw-live">
-          {PRE.slice(0, a)}
-          {n <= PRE.length && caret}
-          {b > 0 && (
-            <span className={`block-word ${tone}`}>
-              <BlockText text={word.slice(0, b)} dot={false} />
-            </span>
-          )}
-          {n > PRE.length && c === 0 && caret}
-          {c > 0 && (
-            <span className="hero-line2">
-              {SUF.slice(0, c)}
-              {caret}
-            </span>
-          )}
-        </span>
+        <span className="hero-line2">{SUF}</span>
       </span>
     </>
   );

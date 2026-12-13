@@ -199,7 +199,9 @@ a:hover > .mark .mark-dot { transform: rotate(18deg) translateY(-0.4px); }
 .tw-ghost { visibility: hidden; }
 .tw-caret { display: inline-block; width: 0.07em; height: 0.82em; margin-left: 0.04em; vertical-align: -0.04em; background: var(--dot); animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
-.turn { display: inline-block; perspective: 600px; vertical-align: bottom; }
+.turn { display: inline-grid; justify-items: start; perspective: 600px; vertical-align: bottom; }
+.turn > * { grid-area: 1 / 1; }
+.turn-ghost { visibility: hidden; }
 .turn-word { display: inline-block; transform-origin: 50% 60%; }
 .turn-word.is-turning { animation: turn-in 0.7s var(--ease) both; }
 @keyframes turn-in { from { opacity: 0; transform: rotateX(-90deg) translateY(0.15em); } to { opacity: 1; transform: none; } }
