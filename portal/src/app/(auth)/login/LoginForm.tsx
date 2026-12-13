@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
+import { PasswordField } from "@/components/PasswordField";
 import { Field, Notice, Submit, pillGhost } from "@/components/ui";
 import type { FormState } from "@/lib/schemas";
 import { sendMagicLink, signIn } from "../actions";
@@ -44,7 +45,7 @@ export function LoginForm({ linkError, profileError }: { linkError: boolean; pro
       {mode === "password" ? (
         <form action={pwAction} className="mt-6 space-y-6" noValidate>
           <Field label="Email" name="email" type="email" autoComplete="email" required error={pw.fields?.email} />
-          <Field label="Password" name="password" type="password" autoComplete="current-password" required error={pw.fields?.password} />
+          <PasswordField label="Password" name="password" autoComplete="current-password" error={pw.fields?.password} />
           <Submit>Log in →</Submit>
         </form>
       ) : (

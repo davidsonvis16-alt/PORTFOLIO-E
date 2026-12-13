@@ -1,12 +1,14 @@
 "use client";
 
-import { useActionState } from "react";
-import { Field, Notice, Submit } from "@/components/ui";
+import { useActionState, useState } from "react";
+import { PasswordField } from "@/components/PasswordField";
+import { Notice, Submit } from "@/components/ui";
 import type { FormState } from "@/lib/schemas";
 import { setPassword } from "../actions";
 
 export function SetPasswordForm({ name }: { name: string | null }) {
   const [state, action] = useActionState<FormState, FormData>(setPassword, {});
+  const [confirm, setConfirm] = useState("");
   return (
     <div>
       <h1 className="font-display text-[44px] leading-none font-black tracking-[-0.04em]">
@@ -19,8 +21,8 @@ export function SetPasswordForm({ name }: { name: string | null }) {
         </div>
       )}
       <form action={action} className="mt-8 space-y-6" noValidate>
-        <Field label="New password" name="password" type="password" autoComplete="new-password" required minLength={8} error={state.fields?.password} />
-        <Field label="Same again" name="confirm" type="password" autoComplete="new-password" required error={state.fields?.confirm} />
+        <PasswordField label="New password" name="password" autoComplete="new-password" rules error={state.fields?.password} onGenerate={setConfirm} />
+        <PasswordField label="Same again" name="confirm" autoComplete="new-password" value={confirm} onValue={setConfirm} error={state.fields?.confirm} />
         <Submit>Save and continue →</Submit>
       </form>
     </div>

@@ -1,7 +1,19 @@
 import { z } from "zod";
 
 const email = z.email("Enter a valid email.").trim().toLowerCase().max(120);
-const password = z.string().min(8, "Use at least 8 characters.").max(72);
+// Logging in accepts any existing password; new ones follow PASSWORD_RULES.
+const password = z.string().min(1, "Enter your password.").max(72);
+export const PASSWORD_RULES = [
+  { label: "10+ characters", test: (v: string) => v.length >= 10 },
+  { label: "A capital letter", test: (v: string) => /[A-Z]/.test(v) },
+  { label: "A small letter", test: (v: string) => /[a-z]/.test(v) },
+  { label: "A number", test: (v: string) => /[0-9]/.test(v) },
+  { label: "A symbol", test: (v: string) => /[^A-Za-z0-9]/.test(v) },
+] as const;
+const newPassword = z
+  .string()
+  .max(72, "Keep it under 72 characters.")
+  .refine((v) => PASSWORD_RULES.every((r) => r.test(v)), "Use 10+ characters with a capital, a small letter, a number and a symbol.");
 
 export const signInSchema = z.object({ email, password });
 export const magicLinkSchema = z.object({ email });
@@ -9,10 +21,10 @@ export const signUpSchema = z.object({
   full_name: z.string().trim().min(2, "Add your name.").max(80),
   company_name: z.string().trim().min(2, "Add your business name.").max(80),
   email,
-  password,
+  password: newPassword,
 });
 export const setPasswordSchema = z
-  .object({ password, confirm: z.string() })
+  .object({ password: newPassword, confirm: z.string() })
   .refine((v) => v.password === v.confirm, { message: "The passwords don't match.", path: ["confirm"] });
 
 export const uuid = z.uuid();

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
+import { PasswordField } from "@/components/PasswordField";
 import { Field, Notice, Submit } from "@/components/ui";
 import type { FormState } from "@/lib/schemas";
 import { signUp } from "../actions";
@@ -32,7 +33,7 @@ export function SignupForm() {
         <Field label="Your name" name="full_name" autoComplete="name" required error={state.fields?.full_name} />
         <Field label="Business name" name="company_name" autoComplete="organization" required error={state.fields?.company_name} />
         <Field label="Email" name="email" type="email" autoComplete="email" required error={state.fields?.email} />
-        <Field label="Password" name="password" type="password" autoComplete="new-password" required minLength={8} error={state.fields?.password} hint="At least 8 characters." />
+        <PasswordField label="Password" name="password" autoComplete="new-password" rules error={state.fields?.password} />
         <Submit>Create account →</Submit>
       </form>
       <p className="mt-10 text-[14px] text-sub">
