@@ -171,6 +171,23 @@ drop trigger if exists clients_guard_assignment on public.clients;
 create trigger clients_guard_assignment before update on public.clients
   for each row execute function public.guard_client_assignment();
 
+-- Staff aren't clients: when someone becomes a developer or admin, their
+-- client chat goes (with its messages), so they can't end up messaging themselves.
+create or replace function public.drop_staff_client_row() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.role <> 'client' then
+    delete from public.clients where profile_id = new.id;
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists profiles_drop_staff_client on public.profiles;
+create trigger profiles_drop_staff_client after update of role on public.profiles
+  for each row execute function public.drop_staff_client_row();
+
+delete from public.clients c using public.profiles p where p.id = c.profile_id and p.role <> 'client';
+
 -- ---------------------------------------------------------------------------
 -- Row level security
 -- ---------------------------------------------------------------------------
