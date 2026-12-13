@@ -51,6 +51,9 @@ function Ticks({ read, pending }: { read: boolean; pending?: boolean }) {
 export function Chat({ clientId, me, other, people, initial, onBack, className = "" }: Props) {
   const supabase = supabaseBrowser();
   const [messages, setMessages] = useState<Pending[]>(initial);
+  // Messages already there when the chat opened sit still; only new ones
+  // from the other side slide in. Your own appear in place, no animation.
+  const [initialIds] = useState(() => new Set(initial.map((m) => m.id)));
   const [draft, setDraft] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -245,7 +248,7 @@ export function Chat({ clientId, me, other, people, initial, onBack, className =
               const grouped = prev && prev.sender_id === m.sender_id && new Date(m.created_at).getTime() - new Date(prev.created_at).getTime() < 5 * 60_000;
               const showName = !mine && !grouped && m.sender_id !== other.id;
               return (
-                <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"} ${grouped ? "mt-0.5" : "mt-2.5"} ${m.pending ? "" : "rise"}`}>
+                <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"} ${grouped ? "mt-0.5" : "mt-2.5"} ${!mine && !initialIds.has(m.id) ? "rise" : ""}`}>
                   <div
                     className={`relative max-w-[82%] px-3 pt-2 pb-1.5 text-[15px] leading-[1.4] shadow-[0_1px_1px_rgba(0,0,0,0.06)] sm:max-w-[70%] ${
                       mine ? "rounded-[18px] rounded-br-[6px] bg-ink text-white" : "rounded-[18px] rounded-bl-[6px] bg-white text-ink"

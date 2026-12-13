@@ -54,7 +54,7 @@ export default async function Dashboard() {
           other={{ id: dev?.id ?? null, name: dev?.full_name ?? "Tessy team", subtitle: dev ? "Your developer" : "We'll assign your developer soon", avatar_url: dev?.avatar_url ?? null }}
           people={people}
           initial={list}
-          className="h-[min(72dvh,760px)] border border-line lg:order-none"
+          className="h-[min(72svh,760px)] border border-line lg:order-none"
         />
 
         <aside className="space-y-10">

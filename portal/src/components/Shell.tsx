@@ -15,9 +15,9 @@ const NAV: Record<Profile["role"], { href: string; label: string }[]> = {
 
 export function Shell({ me, children, wide = false }: { me: Profile; children: ReactNode; wide?: boolean }) {
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-svh flex-col">
       <header className="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur-sm">
-        <div className={`mx-auto flex h-16 items-center gap-6 px-4 sm:px-6 ${wide ? "max-w-[1400px]" : "max-w-6xl"}`}>
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-6 px-4 sm:px-6">
           <Link href="/" aria-label="Tessy — home" className="shrink-0">
             <Image src="/logo.svg" alt="Tessy" width={110} height={55} priority className="-my-2 h-[52px] w-auto" />
           </Link>
@@ -38,7 +38,7 @@ export function Shell({ me, children, wide = false }: { me: Profile; children: R
           </div>
         </div>
       </header>
-      <main className={`mx-auto w-full flex-1 ${wide ? "max-w-[1400px]" : "max-w-6xl px-4 py-6 sm:px-6 sm:py-10"}`}>{children}</main>
+      <main className={`mx-auto w-full max-w-[1200px] flex-1 ${wide ? "lg:border-x lg:border-line" : "px-4 py-6 sm:px-6 sm:py-10"}`}>{children}</main>
     </div>
   );
 }

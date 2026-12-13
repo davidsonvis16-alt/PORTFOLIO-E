@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col px-5 py-6 sm:px-10">
+    <div className="flex min-h-svh flex-col px-5 py-6 sm:px-10">
       <a href="https://tessy.co.ke" aria-label="Tessy — main site" className="self-start">
         <Image src="/logo.svg" alt="Tessy" width={140} height={70} priority className="-ml-2 h-16 w-auto" />
       </a>

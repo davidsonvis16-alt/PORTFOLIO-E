@@ -68,7 +68,7 @@ export function InboxView({ me, rows: initialRows, selected }: Props) {
   const current = rows.find((r) => r.id === selectedId);
 
   return (
-    <div className="grid h-[calc(100dvh-4rem)] lg:grid-cols-[360px_minmax(0,1fr)]">
+    <div className="grid h-[calc(100svh-4rem)] lg:grid-cols-[360px_minmax(0,1fr)]">
       <aside className={`flex min-h-0 flex-col border-r border-line ${selectedId ? "hidden lg:flex" : "flex"}`} aria-label="Clients">
         <div className="border-b border-line px-4 pt-5 pb-3">
           <h1 className="font-display text-[30px] leading-none font-black tracking-[-0.04em]">
