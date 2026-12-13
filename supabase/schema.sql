@@ -69,3 +69,8 @@ alter table public.services add column if not exists reminded_for date;        -
 alter table public.invoices add column if not exists emailed_at timestamptz;   -- invoice sent
 alter table public.invoices add column if not exists receipt_sent_at timestamptz;
 alter table public.invoices add column if not exists paid_via text;            -- M-Pesa, Card, Bank…
+
+-- Privileges (newer Supabase projects don't grant these by default).
+grant select, update on public.profiles to authenticated;
+grant select on public.services, public.invoices to authenticated;
+grant all on public.profiles, public.services, public.invoices to service_role;

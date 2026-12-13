@@ -241,6 +241,19 @@ grant update (read_at) on public.messages to authenticated;
 revoke insert on public.messages from anon;
 
 -- ---------------------------------------------------------------------------
+-- Privileges. Newer Supabase projects don't grant these by default; without
+-- them RLS never even runs and every read comes back empty.
+-- ---------------------------------------------------------------------------
+
+grant usage on schema public to anon, authenticated, service_role;
+grant select, update on public.profiles to authenticated;
+grant select, update on public.clients to authenticated;
+grant select, insert on public.messages to authenticated;
+grant all on public.profiles, public.clients, public.messages, public.chat_alerts to service_role;
+grant execute on function public.is_admin(), public.can_access_chat(uuid), public.can_see_profile(uuid), public.chat_folder_client(text) to authenticated, service_role;
+grant execute on function public.least_busy_developer() to service_role;
+
+-- ---------------------------------------------------------------------------
 -- Realtime
 -- ---------------------------------------------------------------------------
 
