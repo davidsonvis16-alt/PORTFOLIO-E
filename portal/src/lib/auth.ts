@@ -13,12 +13,15 @@ export const HOME: Record<Role, string> = { client: "/dashboard", developer: "/i
 async function createMissingProfile(id: string, meta: Record<string, unknown>) {
   const text = (k: string) => (typeof meta[k] === "string" ? (meta[k] as string) : null);
   const admin = supabaseAdmin();
-  await admin.from("profiles").upsert({ id, full_name: text("full_name"), business: text("business"), role: "client" }, { onConflict: "id", ignoreDuplicates: true });
+  const { error } = await admin.from("profiles").upsert({ id, full_name: text("full_name"), business: text("business"), role: "client" }, { onConflict: "id", ignoreDuplicates: true });
+  if (error) throw new Error(`repair: ${error.code ?? ""} ${error.message}`);
   const { data: dev } = await admin.rpc("least_busy_developer");
   await admin
     .from("clients")
     .upsert({ profile_id: id, company_name: text("company_name") ?? text("business"), assigned_dev_id: dev ?? null }, { onConflict: "profile_id", ignoreDuplicates: true });
 }
+
+const lastProfileProblem = new Map<string, string>();
 
 // The signed-in user and their profile, once per request.
 export const currentProfile = cache(async (): Promise<Profile | null> => {
@@ -27,12 +30,20 @@ export const currentProfile = cache(async (): Promise<Profile | null> => {
   const id = data?.claims?.sub;
   if (!id) return null;
   const read = () => supabase.from("profiles").select("*").eq("id", id).maybeSingle();
-  let { data: profile } = await read();
+  let { data: profile, error } = await read();
+  let healError = "";
   if (!profile) {
-    await createMissingProfile(id, (data.claims.user_metadata as Record<string, unknown>) ?? {}).catch(() => {});
-    ({ data: profile } = await read());
+    await createMissingProfile(id, (data.claims.user_metadata as Record<string, unknown>) ?? {}).catch((e: unknown) => {
+      healError = e instanceof Error ? e.message : String(e);
+    });
+    ({ data: profile, error } = await read());
   }
-  return profile && profile.role in HOME ? profile : null;
+  if (!profile || !(profile.role in HOME)) {
+    // Why, for the login page: the read error, the repair error, or a bad role.
+    lastProfileProblem.set(id, error ? `${error.code ?? ""} ${error.message}` : healError || (profile ? `role "${profile.role}"` : "no row"));
+    return null;
+  }
+  return profile;
 });
 
 // Page guard. The proxy already redirects; this is the real check.
@@ -42,7 +53,10 @@ export async function requireRole(...roles: Role[]): Promise<Profile> {
     // Signed in but still no readable profile: say so, don't bounce.
     const supabase = await supabaseServer();
     const { data } = await supabase.auth.getClaims();
-    redirect(data?.claims?.sub ? "/login?error=profile" : "/login");
+    const sub = data?.claims?.sub;
+    if (!sub) redirect("/login");
+    const why = (lastProfileProblem.get(sub) ?? "").slice(0, 160);
+    redirect(`/login?error=profile&why=${encodeURIComponent(why)}&uid=${sub.slice(0, 8)}`);
   }
   if (!roles.includes(profile.role)) redirect(HOME[profile.role]);
   return profile;
