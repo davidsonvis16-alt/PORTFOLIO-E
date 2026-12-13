@@ -6,7 +6,7 @@ import { Field, Notice, Submit, pillGhost } from "@/components/ui";
 import type { FormState } from "@/lib/schemas";
 import { sendMagicLink, signIn } from "../actions";
 
-export function LoginForm({ linkError }: { linkError: boolean }) {
+export function LoginForm({ linkError, profileError }: { linkError: boolean; profileError: boolean }) {
   const [mode, setMode] = useState<"password" | "link">("password");
   const [pw, pwAction] = useActionState<FormState, FormData>(signIn, {});
   const [ml, mlAction] = useActionState<FormState, FormData>(sendMagicLink, {});
@@ -36,6 +36,7 @@ export function LoginForm({ linkError }: { linkError: boolean }) {
 
       <div className="mt-6 space-y-4">
         {linkError && <Notice tone="error">That link has expired or was already used. Log in again.</Notice>}
+        {profileError && <Notice tone="error">Your account isn’t set up yet. Email hello@tessy.co.ke.</Notice>}
         {state.error && <Notice tone="error">{state.error}</Notice>}
         {state.ok && <Notice>{state.ok}</Notice>}
       </div>

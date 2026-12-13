@@ -109,6 +109,7 @@ export type Database = {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       can_access_chat: { Args: { p_client: string }; Returns: boolean };
       can_see_profile: { Args: { p_profile: string }; Returns: boolean };
+      least_busy_developer: { Args: Record<PropertyKey, never>; Returns: string | null };
     };
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };

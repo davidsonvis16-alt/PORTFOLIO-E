@@ -45,8 +45,11 @@ export async function proxy(request: NextRequest) {
   if (!userId) return area || path === "/" ? go("/login") : response;
 
   if (area || path === "/" || AUTH_PAGES.includes(path)) {
-    const { data: me } = await supabase.from("profiles").select("role").eq("id", userId).single();
-    const role = me?.role ?? "client";
+    const { data: me } = await supabase.from("profiles").select("role").eq("id", userId).maybeSingle();
+    // No profile yet: let the page create it (or explain). Redirecting here
+    // would bounce between /login and /dashboard forever.
+    if (!me || !(me.role in HOME)) return response;
+    const role = me.role;
     if (path === "/" || AUTH_PAGES.includes(path)) return go(HOME[role]);
     if (area && !area.roles.includes(role)) return go(HOME[role]);
   }
