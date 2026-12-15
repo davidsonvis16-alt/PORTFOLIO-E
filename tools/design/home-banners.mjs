@@ -47,8 +47,8 @@ const text = (b, big) => `
   <div></div>
   <div>
     <div style="font:700 ${big ? 18 : 18}px Inter;letter-spacing:.14em;text-transform:uppercase;opacity:.7">${b.kicker}</div>
-    <div style="font:900 ${big ? 92 : 72}px/0.95 Inter;letter-spacing:-.05em;margin-top:12px">${b.title.replace(/\.(?=<|$)/g, `<span style="color:${b.bg === PINK ? "#fff" : PINK}">.</span>`)}</div>
-    <div style="display:flex;align-items:baseline;gap:16px;margin-top:${big ? 24 : 14}px"><span style="font:900 ${big ? 44 : 38}px Inter;letter-spacing:-.03em">${b.price}</span>${b.was ? `<s style="font:500 26px Inter;opacity:.6">${b.was}</s>` : ""}</div>
+    <div style="font:800 ${big ? 60 : 56}px/1 Inter;letter-spacing:-.05em;margin-top:12px">${b.title.replace(/\.(?=<|$)/g, `<span style="color:${b.bg === PINK ? "#fff" : PINK}">.</span>`)}</div>
+    <div style="display:flex;align-items:baseline;gap:16px;margin-top:${big ? 24 : 14}px"><span style="font:900 ${big ? 32 : 30}px Inter;letter-spacing:-.03em">${b.price}</span>${b.was ? `<s style="font:500 22px Inter;opacity:.6">${b.was}</s>` : ""}</div>
     <div style="font:400 ${big ? 20 : 22}px/1.45 Inter;max-width:520px;margin-top:10px;opacity:.75">${b.sub}</div>
   </div>
   <div><span style="display:inline-block;background:${b.ink};color:${b.bg};font:700 18px Inter;padding:16px 28px;border-radius:999px">${b.cta} →</span></div>`;

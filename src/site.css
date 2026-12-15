@@ -1259,3 +1259,55 @@ html[data-theme="dark"] img { filter: none; }
 .shot:hover b { text-decoration: underline; }
 .home-top + .band .reviews, .shots + .reviews { margin-top: clamp(48px, 5vw, 72px); }
 @media (max-width: 699px) { .ads-arrow { display: none; } .shots { grid-template-columns: 1fr; } }
+
+/* ---------- calmer type, nothing sideways (2026-12) ----------
+   Smaller headings everywhere, and no row that swipes sideways: every
+   list stacks and scrolls with the page. */
+.band-title { font-size: clamp(26px, 2.6vw, 40px); }
+.home-title { font-size: clamp(20px, 2vw, 30px); font-weight: 700; }
+.do-row b { font-size: clamp(20px, 2vw, 28px); font-weight: 800; letter-spacing: -0.03em; }
+.contact-title { font-size: clamp(28px, 3vw, 44px); }
+.review blockquote { font-size: clamp(17px, 1.4vw, 20px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; }
+.page-title-text { font-size: clamp(30px, 3.6vw, 52px); }
+.step-n { font-size: clamp(28px, 2.6vw, 40px); }
+.shot b { font-size: 17px; display: flex; align-items: center; gap: 8px; }
+.dx-head h1 { font-size: clamp(30px, 3.6vw, 52px); }
+.plain-top { padding-top: clamp(32px, 4vw, 64px); padding-bottom: clamp(28px, 3vw, 40px); }
+.plain-title { font-size: clamp(30px, 3.6vw, 52px); font-weight: 900; letter-spacing: -0.045em; line-height: 1; }
+.plain-sub { margin-top: 10px; font-size: 16px; color: var(--sub); }
+.plain-top .jump { margin-top: 20px; }
+.shots-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shot em { font-style: normal; color: var(--sub); }
+@media (max-width: 900px) { .shots-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .shots-3 { grid-template-columns: 1fr; } }
+.offers-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); overflow: visible; scroll-snap-type: none; }
+@media (max-width: 900px) {
+  .types, .prices, .steps, .reels { display: grid; grid-template-columns: 1fr; overflow: visible; scroll-snap-type: none; margin-right: 0; padding-right: 0; }
+  .type, .price, .steps li, .reels > li { flex: none; }
+  .steps li { min-height: 0 !important; }
+}
+@media (max-width: 560px) { .letters { grid-auto-flow: row; grid-template-columns: 1fr; grid-auto-columns: auto; overflow: visible; scroll-snap-type: none; margin: 40px 0 0; padding: 0; } }
+.page-title .blocks { height: clamp(32px, 3.6vw, 56px); }
+
+/* ---- smaller writing everywhere (2026-12-15) ---- */
+.band-title { font-size: clamp(22px, 2vw, 30px); line-height: 1.1; }
+.home-title { font-size: clamp(18px, 1.6vw, 24px); }
+.plain-title, .page-title-text, .dx-head h1 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.05; }
+.page-title .blocks { height: clamp(26px, 2.6vw, 38px); }
+.hero-title, .hero-split .hero-title { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.05; }
+.contact-title { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.1; }
+.contact-big { font-size: clamp(18px, 1.6vw, 22px); }
+.contact-copy, .review blockquote { font-size: 16px; }
+.step-n { font-size: clamp(22px, 2vw, 28px); }
+.fact dt { font-size: clamp(24px, 2.2vw, 32px); }
+.type.is-full h3, .type.is-big h3 { font-size: clamp(20px, 2vw, 28px); line-height: 1.1; }
+.price-cost b { font-size: clamp(22px, 2.2vw, 30px); }
+.offer-price { font-size: clamp(20px, 1.8vw, 24px); }
+.page-end p { font-size: clamp(20px, 2vw, 28px); line-height: 1.2; }
+.prose-lead { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; }
+.campaign-name, .pick-title, .way b { font-size: clamp(20px, 1.8vw, 24px); }
+.do-row b { font-size: clamp(17px, 1.5vw, 20px); font-weight: 800; letter-spacing: -0.02em; }
+.sheet-nav a { font-size: 20px; min-height: 54px; }
+.mega-card b, .form-done b, .cart-total b, .acct-amount { font-size: 20px; }
+.bubble-h { font-size: 22px; }
+@media (max-width: 900px) { .band-title { font-size: 24px; } .hero-title, .hero-split .hero-title { font-size: 30px; } }
