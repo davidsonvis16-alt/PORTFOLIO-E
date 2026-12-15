@@ -25,6 +25,7 @@ const page = (load) =>
   );
 const Work = page(() => import("./pages/Work"));
 const Ads = page(() => import("./pages/Ads"));
+const DesignExamples = page(() => import("./pages/DesignExamples"));
 const Rates = page(() => import("./pages/Rates"));
 const About = page(() => import("./pages/About"));
 const Contact = page(() => import("./pages/Contact"));
@@ -43,6 +44,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="work" element={<Work />} />
+        <Route path="work/design/:key" element={<DesignExamples />} />
         <Route path="ads" element={<Ads />} />
         <Route path="rates" element={<Rates />} />
         <Route path="about" element={<About />} />

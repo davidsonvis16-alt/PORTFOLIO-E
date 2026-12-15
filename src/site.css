@@ -1215,3 +1215,19 @@ html[data-theme="dark"] img { filter: none; }
 .bubble-mail { margin-top: 14px; font-size: 12.5px; font-weight: 300; text-align: center; }
 .bubble-mail a { text-decoration: underline; }
 @media print { .bubble { display: none; } }
+
+/* ---------- design examples (/work/design/<key>) ---------- */
+.ds-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.ds-view { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 999px; font-size: 13px; font-weight: 600; }
+.ds-view:hover { background: var(--ink); color: var(--on-ink); }
+.dx { padding: clamp(40px, 6vw, 88px) var(--gut) clamp(56px, 8vw, 120px); max-width: 1440px; margin: 0 auto; }
+.dx-head h1 { font-size: clamp(40px, 6vw, 84px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.95; }
+.dx-head p { margin-top: 14px; max-width: 52ch; font-size: 16px; font-weight: 300; color: var(--sub); }
+.dx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: clamp(32px, 4vw, 56px); }
+.dx-grid li { display: flex; flex-direction: column; gap: 10px; }
+.dx-grid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; background: #f4f4f0; }
+.dx-grid span { font-size: 14px; font-weight: 600; }
+.dx-note { margin-top: 32px; font-size: 13px; font-weight: 300; color: var(--sub); }
+.dx-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+@media (max-width: 900px) { .dx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .dx-grid { grid-template-columns: 1fr; } }

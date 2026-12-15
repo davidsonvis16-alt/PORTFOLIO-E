@@ -378,7 +378,7 @@ const TITLES = {
 };
 function usePageTitle(pathname) {
   useEffect(() => {
-    const [title, desc] = TITLES[pathname] || TITLES["/"];
+    const [title, desc] = TITLES[pathname] || TITLES[`/${pathname.split("/")[1]}`] || TITLES["/"];
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", desc);
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://tessy.co.ke${pathname === "/" ? "/" : pathname}`);

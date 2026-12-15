@@ -219,6 +219,19 @@ function SeoArt() {
   );
 }
 
+/* Examples on /work/design/<key>: public/work/design/<key>-<n>.jpg, made by
+   tools/design/render.mjs. Sample businesses, same as the ad posters. */
+export const DESIGN_EXAMPLES = {
+  logo: ["Chew — fried chicken", "kinyozi — barbers", "Bella — salon"],
+  brandkit: ["haven — homes to rent", "Bella — salon", "gymm — gym"],
+  flyer: ["Chew — A5 flyer", "peeza — trifold menu", "Bella — price list"],
+  profile: ["haven — company profile", "gymm — profile & prices", "kinyozi — pitch deck"],
+  cards: ["kinyozi — business cards", "haven — letterhead & cards", "Bella — cards & email signature"],
+  packaging: ["Chew — bag, box & sticker", "Bella — jar labels", "peeza — pizza box"],
+  event: ["gymm — open day", "Bella — masterclass", "haven — open house"],
+  seo: ["kinyozi — Google Business profile", "haven — search results", "Chew — Google Maps pin"],
+};
+
 const ART = { logo: LogoArt, brandkit: KitArt, flyer: FlyerArt, profile: ProfileArt, cards: CardsArt, packaging: PackArt, event: EventArt, seo: SeoArt };
 
 /* ---------- one service ---------- */
@@ -254,9 +267,16 @@ function Service({ d }) {
           <span className="sr">Something different</span>
           <input value={other} onChange={(e) => setOther(e.target.value)} maxLength={300} placeholder="Something different? Describe it" />
         </label>
-        <Link to={to} className="act act-solid ds-go">
-          Order <span aria-hidden="true">→</span>
-        </Link>
+        <div className="ds-acts">
+          <Link to={to} className="act act-solid ds-go">
+            Order <span aria-hidden="true">→</span>
+          </Link>
+          {DESIGN_EXAMPLES[d.key] && (
+            <a href={`/work/design/${d.key}`} target="_blank" rel="noopener" className="ds-view">
+              View examples <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
       </div>
     </li>
   );
