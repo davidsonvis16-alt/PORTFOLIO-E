@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { esc, letter, sendEmail } from "@/lib/email";
+import { esc, letter, sendEmail, textOf } from "@/lib/email";
 import { publicEnv } from "@/lib/env";
 import { notifySchema } from "@/lib/schemas";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
   if (!claimed?.length) return NextResponse.json({ skipped: "grouped" });
 
   const who = sender?.full_name || "Your Tessy developer";
-  const where = recipientId === clientId ? "/dashboard" : `/inbox?c=${clientId}`;
+  const where = recipientId === clientId ? "/dashboard?chat=1" : `/inbox?c=${clientId}`;
   const href = `${publicEnv.NEXT_PUBLIC_SITE_URL}${where}`;
   const plural = count === 1 ? "a new message" : `${count} new messages`;
   const about = recipientId === clientId ? "" : ` about ${client.company_name || "a client"}`;
@@ -71,8 +71,15 @@ export async function POST(request: NextRequest) {
     await sendEmail(
       to,
       `${who} sent you ${plural}`,
-      letter({ heading: `You have ${plural}`, body: `<b style="font-weight:700;color:#111">${esc(who)}</b> wrote to you${esc(about)} on the Tessy portal.`, button: "Open the chat", href }),
-      `${who} sent you ${plural}${about}.\n\nOpen the chat: ${href}`,
+      letter({
+        kind: "Message",
+        heading: count === 1 ? "You have a reply" : `You have ${count} replies`,
+        body: `<b style="font-weight:700;color:#000">${esc(who)}</b> wrote to you${esc(about)}. The chat lives in the portal — open it to read and answer.`,
+        button: { label: "Open the chat", href },
+        note: "We only email when you're away from the portal, at most once every 15 minutes.",
+        preheader: `${who} wrote to you${about}.`,
+      }),
+      textOf([`${who} sent you ${plural}${about}.`, "", `Open the chat: ${href}`]),
       `chat-alert/${recipientId}/${clientId}/${Math.floor(now / (QUIET_MIN * 60_000))}`,
     );
   } catch (e) {

@@ -6,7 +6,7 @@ import { Shell } from "@/components/Shell";
 import { requireRole } from "@/lib/auth";
 import { shortWhen } from "@/lib/format";
 import { supabaseServer } from "@/lib/supabase/server";
-import { InviteForm, ReassignForm } from "./AdminForms";
+import { InviteForm, PromoForm, ReassignForm } from "./AdminForms";
 
 export const metadata: Metadata = { title: "Clients" };
 
@@ -80,6 +80,16 @@ export default async function Admin() {
               </tbody>
             </table>
           </div>
+
+          <section className="mt-14 border-t-2 border-ink pt-4" aria-labelledby="promo-title">
+            <h2 id="promo-title" className="text-[12px] font-semibold tracking-[0.12em] text-sub uppercase">
+              Email your clients
+            </h2>
+            <p className="mt-2 max-w-prose text-[14px] text-sub">Offers and news go by email in the Tessy letter. Chat stays in the portal. Reminders, invoices and receipts send on their own.</p>
+            <div className="mt-6 max-w-[640px]">
+              <PromoForm />
+            </div>
+          </section>
         </section>
 
         <aside className="space-y-12">

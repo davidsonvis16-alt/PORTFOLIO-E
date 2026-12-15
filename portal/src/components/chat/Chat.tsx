@@ -5,6 +5,7 @@ import { Avatar } from "@/components/Avatar";
 import type { Message, Role } from "@/lib/database.types";
 import { dayKey, dayLabel, time } from "@/lib/format";
 import { ATTACHMENT_TYPES, MAX_ATTACHMENT_BYTES, messageSchema } from "@/lib/schemas";
+import { acquireChannel, privateTopic, type Shared } from "@/lib/realtime";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { Attachment } from "./Attachment";
 import { useIsOnline } from "./presence";
@@ -21,6 +22,12 @@ type Props = {
   initial: Message[];
   /** Shown on phones to go back to the client list. */
   onBack?: () => void;
+  /** Bubble chat: a close button in the header. */
+  onClose?: () => void;
+  /** False while the bubble is closed: nothing is marked read. */
+  active?: boolean;
+  /** A new message from the other side arrived. */
+  onIncoming?: () => void;
   className?: string;
 };
 
@@ -48,7 +55,7 @@ function Ticks({ read, pending }: { read: boolean; pending?: boolean }) {
   );
 }
 
-export function Chat({ clientId, me, other, people, initial, onBack, className = "" }: Props) {
+export function Chat({ clientId, me, other, people, initial, onBack, onClose, active = true, onIncoming, className = "" }: Props) {
   const supabase = supabaseBrowser();
   const [messages, setMessages] = useState<Pending[]>(initial);
   // Messages already there when the chat opened sit still; only new ones
@@ -64,30 +71,37 @@ export function Chat({ clientId, me, other, people, initial, onBack, className =
   const input = useRef<HTMLTextAreaElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const stick = useRef(true);
-  const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
+  const typingRef = useRef<Shared | null>(null);
   const lastTypingSent = useRef(0);
   const typingTimer = useRef<number | undefined>(undefined);
 
   const iAmClient = me.id === clientId;
+  const activeRef = useRef(active);
+  const incomingRef = useRef(onIncoming);
+  useEffect(() => {
+    incomingRef.current = onIncoming;
+  }, [onIncoming]);
 
   // Mark the other side's messages read while this chat is open and visible.
   const markRead = useCallback(async () => {
-    if (document.visibilityState !== "visible") return;
+    if (!activeRef.current || document.visibilityState !== "visible") return;
     const now = new Date().toISOString();
     const q = supabase.from("messages").update({ read_at: now }).eq("client_id", clientId).is("read_at", null);
     // The UPDATE comes back over realtime and updates the list.
     await (iAmClient ? q.neq("sender_id", clientId) : q.eq("sender_id", clientId));
   }, [supabase, clientId, iAmClient]);
 
-  // Live messages, read receipts and typing.
+  // Live messages and read receipts on a channel of its own; typing on a
+  // shared, named channel both sides join.
   useEffect(() => {
     const channel = supabase
-      .channel(`chat:${clientId}`)
+      .channel(privateTopic(`chat-db:${clientId}`))
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: `client_id=eq.${clientId}` }, (payload) => {
         const m = payload.new as Message;
         setMessages((list) => (list.some((x) => x.id === m.id) ? list.map((x) => (x.id === m.id ? m : x)) : [...list, m]));
         if (m.sender_id !== me.id) {
           setTyping(null);
+          incomingRef.current?.();
           void markRead();
         }
       })
@@ -95,25 +109,43 @@ export function Chat({ clientId, me, other, people, initial, onBack, className =
         const m = payload.new as Message;
         setMessages((list) => list.map((x) => (x.id === m.id ? { ...x, read_at: m.read_at } : x)));
       })
-      .on("broadcast", { event: "typing" }, ({ payload }) => {
-        const p = payload as { id?: string; name?: string };
-        if (!p.id || p.id === me.id) return;
-        setTyping(p.name ?? "Typing");
-        window.clearTimeout(typingTimer.current);
-        typingTimer.current = window.setTimeout(() => setTyping(null), TYPING_MS);
-      })
       .subscribe();
-    channelRef.current = channel;
+
+    const typingChannel = acquireChannel(`typing:${clientId}`, (ch, emit) => {
+      ch.on("broadcast", { event: "typing" }, ({ payload }) => emit("typing", payload)).subscribe();
+    });
+    typingRef.current = typingChannel;
+    const offTyping = typingChannel.on("typing", (payload) => {
+      const p = payload as { id?: string; name?: string };
+      if (!p.id || p.id === me.id) return;
+      setTyping(p.name ?? "Typing");
+      window.clearTimeout(typingTimer.current);
+      typingTimer.current = window.setTimeout(() => setTyping(null), TYPING_MS);
+    });
+
     void markRead();
     const onVisible = () => void markRead();
     document.addEventListener("visibilitychange", onVisible);
     return () => {
       document.removeEventListener("visibilitychange", onVisible);
       window.clearTimeout(typingTimer.current);
-      channelRef.current = null;
+      offTyping();
+      typingChannel.release();
+      typingRef.current = null;
       void supabase.removeChannel(channel);
     };
   }, [supabase, clientId, me.id, markRead]);
+
+  // Opening the bubble: jump to the latest message and mark it all read.
+  useLayoutEffect(() => {
+    activeRef.current = active;
+    if (!active) return;
+    const el = scroller.current;
+    if (el) el.scrollTop = el.scrollHeight;
+    stick.current = true;
+    void markRead();
+    if (window.matchMedia("(pointer: fine)").matches) input.current?.focus();
+  }, [active, markRead]);
 
   // Stay at the bottom unless the reader scrolled up.
   useLayoutEffect(() => {
@@ -138,7 +170,7 @@ export function Chat({ clientId, me, other, people, initial, onBack, className =
     const now = Date.now();
     if (now - lastTypingSent.current < 2000) return;
     lastTypingSent.current = now;
-    void channelRef.current?.send({ type: "broadcast", event: "typing", payload: { id: me.id, name: people[me.id]?.name ?? "" } });
+    void typingRef.current?.channel.send({ type: "broadcast", event: "typing", payload: { id: me.id, name: people[me.id]?.name ?? "" } });
   };
 
   const pickFile = (f: File | undefined) => {
@@ -227,6 +259,13 @@ export function Chat({ clientId, me, other, people, initial, onBack, className =
             {typing ? <span className="text-pink">typing…</span> : other.id ? (online ? "Online" : other.subtitle) : other.subtitle}
           </p>
         </div>
+        {onClose && (
+          <button type="button" onClick={onClose} className="-mr-1 ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-full hover:bg-soft" aria-label="Close chat">
+            <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden="true">
+              <path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </button>
+        )}
       </header>
 
       {/* Messages */}
@@ -234,7 +273,7 @@ export function Chat({ clientId, me, other, people, initial, onBack, className =
         {messages.length === 0 && (
           <div className="mx-auto mt-10 max-w-xs text-center">
             <p className="font-display text-[22px] font-extrabold tracking-[-0.03em]">Say hello.</p>
-            <p className="mt-2 text-[14px] text-sub">Questions, changes, files — everything about your project goes here.</p>
+            <p className="mt-2 text-[14px] text-sub">{iAmClient ? "Questions, changes, files or help with anything. We answer right here." : "Questions, changes, files — everything about the project goes here."}</p>
           </div>
         )}
         {days.map((d) => (

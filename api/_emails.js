@@ -24,11 +24,11 @@ export function payLink({ amount, ref, invoice, email }) {
 
 /* ---------- pieces ---------- */
 
-const heading = (t) => `<tr><td style="font-family:${FONT};font-size:40px;font-weight:900;letter-spacing:-1.5px;line-height:1.02;color:#000;padding:0 0 16px">${esc(t)}<span style="color:${PINK}">.</span></td></tr>`;
+export const heading = (t) => `<tr><td style="font-family:${FONT};font-size:40px;font-weight:900;letter-spacing:-1.5px;line-height:1.02;color:#000;padding:0 0 16px">${esc(t)}<span style="color:${PINK}">.</span></td></tr>`;
 
-const para = (html) => `<tr><td style="font-family:${FONT};font-size:15px;font-weight:300;line-height:1.65;color:#222;padding:0 0 22px">${html}</td></tr>`;
+export const para = (html) => `<tr><td style="font-family:${FONT};font-size:15px;font-weight:300;line-height:1.65;color:#222;padding:0 0 22px">${html}</td></tr>`;
 
-const button = (label, href) => `<tr><td style="padding:6px 0 34px"><a href="${esc(href)}" style="display:inline-block;background:#000;color:#fff;text-decoration:none;font-family:${FONT};font-size:15px;font-weight:800;padding:15px 30px;border-radius:999px">${esc(label)} &rarr;</a></td></tr>`;
+export const button = (label, href) => `<tr><td style="padding:6px 0 34px"><a href="${esc(href)}" style="display:inline-block;background:#000;color:#fff;text-decoration:none;font-family:${FONT};font-size:15px;font-weight:800;padding:15px 30px;border-radius:999px">${esc(label)} &rarr;</a></td></tr>`;
 
 /* Label / value lines between hairlines, like a paper ledger. */
 function ledger(rows, total) {
@@ -44,9 +44,11 @@ function ledger(rows, total) {
 
 const stamp = (word) => `<tr><td style="padding:0 0 22px"><span style="display:inline-block;font-family:${FONT};font-size:13px;font-weight:900;letter-spacing:3px;color:${PINK};border:2px solid ${PINK};padding:6px 12px">${esc(word)}</span></td></tr>`;
 
-/* The letter: logo and document line on top, "To" block, body, sign-off,
+/* The letter: every automatic Tessy email uses this one layout (the
+   Supabase auth templates are built from it by scripts/auth-emails.mjs,
+   and portal/src/lib/email.ts is a copy). Logo and document line on top, "To" block, body, sign-off,
    thin footer. */
-function letter({ kind, number, date, to, body, note, preheader }) {
+export function letter({ kind, number, date, to, body, note, preheader }) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${esc(kind)}</title></head>
 <body style="margin:0;padding:0;background:#ffffff">
@@ -55,7 +57,7 @@ function letter({ kind, number, date, to, body, note, preheader }) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
   <tr><td style="padding:0 0 44px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
     <td valign="top"><a href="${SITE}"><img src="${SITE}/email/tessy-sticker.png" width="160" height="68" alt="TESSY" style="display:block;border:0"></a></td>
-    <td valign="top" align="right" style="font-family:${FONT};font-size:11px;font-weight:300;line-height:1.6;color:#666;text-transform:uppercase;letter-spacing:1.2px">${esc(kind)}${number ? `<br><b style="font-weight:800;color:#000">${esc(number)}</b>` : ""}<br>${esc(day(date || Date.now()))}</td>
+    <td valign="top" align="right" style="font-family:${FONT};font-size:11px;font-weight:300;line-height:1.6;color:#666;text-transform:uppercase;letter-spacing:1.2px">${esc(kind)}${number ? `<br><b style="font-weight:800;color:#000">${esc(number)}</b>` : ""}${date === false ? "" : `<br>${esc(day(date || Date.now()))}`}</td>
   </tr></table></td></tr>
   ${to ? `<tr><td style="font-family:${FONT};font-size:12px;font-weight:300;line-height:1.6;color:#666;padding:0 0 26px"><span style="text-transform:uppercase;letter-spacing:1.2px">To</span><br><b style="font-weight:700;color:#000;font-size:14px">${esc(to.name || to.email)}</b>${to.business ? `<br>${esc(to.business)}` : ""}</td></tr>` : ""}
   ${body}

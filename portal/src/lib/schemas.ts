@@ -30,6 +30,16 @@ export const setPasswordSchema = z
 export const uuid = z.uuid();
 export const reassignSchema = z.object({ client_id: uuid, dev_id: z.union([uuid, z.literal("")]) });
 export const inviteSchema = z.object({ email, full_name: z.string().trim().min(2).max(80) });
+export const promoSchema = z
+  .object({
+    subject: z.string().trim().min(3, "Add a subject.").max(120),
+    heading: z.string().trim().min(2, "Add a heading.").max(60),
+    message: z.string().trim().min(10, "Write the message.").max(3000),
+    button_label: z.string().trim().max(30).optional().default(""),
+    button_url: z.union([z.url({ protocol: /^https$/, message: "Use a full https:// link." }), z.literal("")]).optional().default(""),
+    test: z.enum(["1"]).optional(),
+  })
+  .refine((v) => !v.button_label === !v.button_url, { message: "Give the button both a label and a link, or neither.", path: ["button_url"] });
 
 export const ATTACHMENT_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "application/pdf"] as const;
 export const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;

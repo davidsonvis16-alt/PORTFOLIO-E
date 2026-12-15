@@ -7,6 +7,7 @@ import { Avatar } from "@/components/Avatar";
 import { Chat, type Person } from "@/components/chat/Chat";
 import type { Message, Role } from "@/lib/database.types";
 import { shortWhen } from "@/lib/format";
+import { privateTopic } from "@/lib/realtime";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
 export type Row = {
@@ -43,7 +44,7 @@ export function InboxView({ me, rows: initialRows, selected }: Props) {
   useEffect(() => {
     const supabase = supabaseBrowser();
     const channel = supabase
-      .channel(`inbox:${me.id}`)
+      .channel(privateTopic(`inbox:${me.id}`))
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, (payload) => {
         const m = payload.new as Message;
         setRows((list) => {
@@ -68,7 +69,7 @@ export function InboxView({ me, rows: initialRows, selected }: Props) {
   const current = rows.find((r) => r.id === selectedId);
 
   return (
-    <div className="grid h-[calc(100svh-4rem)] lg:grid-cols-[360px_minmax(0,1fr)]">
+    <div className="grid h-full lg:grid-cols-[360px_minmax(0,1fr)]">
       <aside className={`flex min-h-0 flex-col border-r border-line ${selectedId ? "hidden lg:flex" : "flex"}`} aria-label="Clients">
         <div className="border-b border-line px-4 pt-5 pb-3">
           <h1 className="font-display text-[30px] leading-none font-black tracking-[-0.04em]">

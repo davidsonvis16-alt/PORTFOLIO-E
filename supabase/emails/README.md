@@ -1,4 +1,4 @@
-Paste each into Supabase → Authentication → Emails (Templates).
+Every automatic Tessy email uses one letter design: `letter()` in `api/_emails.js` (the portal's `src/lib/email.ts` is a copy). These auth templates are built from it — after a design change run `node scripts/auth-emails.mjs`, then paste each into Supabase → Authentication → Emails (Templates).
 
 | Template in Supabase | Subject | File |
 |---|---|---|

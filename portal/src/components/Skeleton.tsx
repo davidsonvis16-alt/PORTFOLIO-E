@@ -4,8 +4,8 @@ const bar = "block animate-pulse bg-soft";
 
 function Header() {
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-white/95">
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-6 px-4 sm:px-6">
+    <header className="sticky top-0 z-20 shrink-0 border-b border-line bg-white/95">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-2 px-3 sm:gap-6 sm:px-6">
         <span className={`${bar} h-9 w-[92px]`} />
         <span className={`${bar} h-8 w-24 rounded-full`} />
         <span className={`${bar} ml-auto h-9 w-24 rounded-full`} />
@@ -14,23 +14,28 @@ function Header() {
   );
 }
 
-export function PageSkeleton({ aside = true }: { aside?: boolean }) {
+export function PageSkeleton({ cards = false }: { cards?: boolean }) {
   return (
     <div className="flex min-h-svh flex-col" aria-busy="true" aria-label="Loading">
       <Header />
       <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 py-6 sm:px-6 sm:py-10">
         <span className={`${bar} h-3.5 w-32`} />
         <span className={`${bar} mt-3 h-10 w-64 sm:h-14 sm:w-80`} />
-        <div className={`mt-10 grid gap-10 ${aside ? "lg:grid-cols-[minmax(0,1fr)_340px]" : ""}`}>
-          <span className={`${bar} h-[min(72svh,760px)]`} />
-          {aside && (
+        {cards ? (
+          <div className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+            <span className={`${bar} h-32`} />
+            <span className={`${bar} h-24`} />
+            <span className={`${bar} h-24`} />
+          </div>
+        ) : (
+          <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+            <span className={`${bar} h-[min(60svh,640px)]`} />
             <div className="space-y-6">
               <span className={`${bar} h-28`} />
-              <span className={`${bar} h-20`} />
               <span className={`${bar} h-40`} />
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </main>
     </div>
   );
@@ -38,9 +43,9 @@ export function PageSkeleton({ aside = true }: { aside?: boolean }) {
 
 export function InboxSkeleton() {
   return (
-    <div className="flex min-h-svh flex-col" aria-busy="true" aria-label="Loading">
+    <div className="flex h-svh flex-col overflow-hidden" aria-busy="true" aria-label="Loading">
       <Header />
-      <main className="mx-auto grid h-[calc(100svh-4rem)] w-full max-w-[1200px] lg:grid-cols-[360px_minmax(0,1fr)] lg:border-x lg:border-line">
+      <main className="mx-auto grid min-h-0 w-full flex-1 max-w-[1200px] lg:grid-cols-[360px_minmax(0,1fr)] lg:border-x lg:border-line">
         <div className="border-r border-line px-4 pt-5">
           <span className={`${bar} h-8 w-28`} />
           <span className={`${bar} mt-4 h-10 rounded-full`} />

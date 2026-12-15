@@ -12,7 +12,7 @@ export function DevCard({ dev }: { dev: { id: string; full_name: string | null; 
           Your developer
         </h2>
         <p className="mt-3 font-display text-[22px] font-extrabold tracking-[-0.03em]">Being assigned</p>
-        <p className="mt-1 text-[14px] text-sub">We’ll pair you with a developer shortly. You can write to the team below already.</p>
+        <p className="mt-1 text-[14px] text-sub">We’ll pair you with a developer shortly. The team already answers in the chat.</p>
       </section>
     );
   return (
@@ -27,7 +27,7 @@ export function DevCard({ dev }: { dev: { id: string; full_name: string | null; 
           <p className="text-[14px] text-sub">Developer, Tessy</p>
           <p className={`mt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold ${online ? "text-online" : "text-sub"}`}>
             <span className={`h-2 w-2 rounded-full ${online ? "bg-online" : "bg-faint"}`} aria-hidden="true" />
-            {online ? "Online now" : "Away — replies by email too"}
+            {online ? "Online now" : "Away — replies in the chat"}
           </p>
         </div>
       </div>
