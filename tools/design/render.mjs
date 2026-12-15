@@ -31,6 +31,31 @@ function logoSheet(k) {
   </div>`);
 }
 
+
+/* One logo, big, on its own colour. The three extra businesses exist only
+   here: a water delivery, a school and a mini-mart. */
+const EXTRA = {
+  maji: {
+    bg: "#1546FF", line: "Water delivery · Nairobi", lineInk: "#DDE8FF",
+    art: `<div style="display:flex;align-items:center;gap:26px;color:#fff"><svg width="150" height="190" viewBox="0 0 60 76"><path d="M30 2 C30 2 4 34 4 50 a26 26 0 0 0 52 0 C56 34 30 2 30 2z" fill="#fff"/><path d="M10 52 q10 -8 20 0 t20 0" fill="none" stroke="#1546FF" stroke-width="5" stroke-linecap="round"/></svg><span style="font:800 190px/1 'Bricolage Grotesque';letter-spacing:-.06em">maji<span style="color:#7FD1FF">.</span></span></div>`,
+  },
+  tumaini: {
+    bg: "#13235B", line: "A primary school in Machakos", lineInk: "#F2B705",
+    art: `<div style="display:flex;flex-direction:column;align-items:center;gap:30px;color:#fff;text-align:center"><svg width="230" height="270" viewBox="0 0 100 118"><path d="M50 3 L94 16 V58 C94 86 74 104 50 115 C26 104 6 86 6 58 V16 Z" fill="#F2B705"/><path d="M50 10 L87 21 V58 C87 82 70 97 50 107 C30 97 13 82 13 58 V21 Z" fill="#13235B"/><path d="M26 62 Q38 56 50 62 Q62 56 74 62 V84 Q62 78 50 84 Q38 78 26 84 Z" fill="#fff"/><path d="M50 62 V84" stroke="#13235B" stroke-width="2"/><path d="M50 26 l4.2 9.6 10.4 .9 -7.9 6.9 2.4 10.2 -9.1 -5.5 -9.1 5.5 2.4 -10.2 -7.9 -6.9 10.4 -.9z" fill="#F2B705"/></svg><div><div style="font:400 92px/1 'Instrument Serif';letter-spacing:.08em">TUMAINI</div><div style="font:600 26px Inter;letter-spacing:.5em;margin-top:10px;color:#F2B705">ACADEMY</div></div></div>`,
+  },
+  duka: {
+    bg: "#FFF4E0", line: "Mini-mart · open 6am to 11pm", lineInk: "#D6322B",
+    art: `<div style="display:flex;flex-direction:column;align-items:center;color:#1F6E43"><div style="width:520px;height:90px;background:repeating-linear-gradient(90deg,#D6322B 0 65px,#fff 65px 130px);clip-path:polygon(0 0,100% 0,100% 70%,93.75% 100%,87.5% 70%,81.25% 100%,75% 70%,68.75% 100%,62.5% 70%,56.25% 100%,50% 70%,43.75% 100%,37.5% 70%,31.25% 100%,25% 70%,18.75% 100%,12.5% 70%,6.25% 100%,0 70%)"></div><div style="font:800 150px/1 'Bricolage Grotesque';letter-spacing:-.05em;margin-top:34px">duka</div><div style="font:italic 400 64px/1 'Instrument Serif';color:#D6322B;margin-top:4px">la Mama</div></div>`,
+  },
+};
+function oneLogo(k) {
+  const x = EXTRA[k];
+  if (x) return page(x.bg, `<div class="f c" style="height:100%;align-items:center;justify-content:center;gap:60px">${x.art}<div class="mono" style="font-size:20px;letter-spacing:.12em;color:${x.lineInk}">${x.line.toUpperCase()}</div></div>`);
+  const b = B[k];
+  const big = { chew: b.logo(110), peeza: b.logo(190), kinyozi: b.logo(170), bella: b.logo(220), gymm: b.logo(150), haven: b.logo(210) }[k];
+  return page(b.paper, `<div class="f c" style="height:100%;align-items:center;justify-content:center;gap:70px">${big}<div class="mono" style="font-size:20px;letter-spacing:.12em;color:${k === "gymm" || k === "peeza" ? b.pop : b.accent}">${b.line.toUpperCase()}</div></div>`);
+}
+
 /* ---------- brand kit ---------- */
 function kit(k) {
   const b = B[k];
@@ -241,7 +266,11 @@ function chewMaps() {
 }
 
 export const EXAMPLES = {
-  logo: [["Chew", () => logoSheet("chew")], ["kinyozi", () => logoSheet("kinyozi")], ["Bella", () => logoSheet("bella")]],
+  logo: [
+    ["Chew", () => logoSheet("chew")], ["kinyozi", () => logoSheet("kinyozi")], ["Bella", () => logoSheet("bella")],
+    ["maji", () => oneLogo("maji")], ["Tumaini Academy", () => oneLogo("tumaini")], ["duka la Mama", () => oneLogo("duka")],
+    ["peeza", () => oneLogo("peeza")], ["gymm", () => oneLogo("gymm")], ["haven", () => oneLogo("haven")],
+  ],
   brandkit: [["haven", () => kit("haven")], ["Bella", () => kit("bella")], ["gymm", () => kit("gymm")]],
   flyer: [["Chew A5 flyer", chewFlyer], ["peeza trifold menu", peezaTrifold], ["Bella price list", bellaPriceList]],
   profile: [["haven company profile", havenProfile], ["gymm profile", gymmProfile], ["kinyozi pitch deck", kinyoziDeck]],

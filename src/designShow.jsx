@@ -222,7 +222,7 @@ function SeoArt() {
 /* Examples on /work/design/<key>: public/work/design/<key>-<n>.jpg, made by
    tools/design/render.mjs. Sample businesses, same as the ad posters. */
 export const DESIGN_EXAMPLES = {
-  logo: ["Chew — fried chicken", "kinyozi — barbers", "Bella — salon"],
+  logo: ["Chew — fried chicken", "kinyozi — barbers", "Bella — salon", "maji — water delivery", "Tumaini Academy — school", "duka la Mama — mini-mart", "peeza — pizza", "gymm — gym", "haven — homes to rent"],
   brandkit: ["haven — homes to rent", "Bella — salon", "gymm — gym"],
   flyer: ["Chew — A5 flyer", "peeza — trifold menu", "Bella — price list"],
   profile: ["haven — company profile", "gymm — profile & prices", "kinyozi — pitch deck"],
