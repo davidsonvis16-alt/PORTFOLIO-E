@@ -385,6 +385,59 @@ function usePageTitle(pathname) {
   }, [pathname]);
 }
 
+/* The chat bubble, like a host's help desk: bottom right on every page.
+   The chat itself lives in the client portal (portal.tessy.co.ke), so the
+   bubble opens a small card that takes people there, chat already open. */
+const PORTAL = "https://portal.tessy.co.ke";
+
+function ChatBubble() {
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const onDown = (e) => box.current && !box.current.contains(e.target) && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+  return (
+    <div className="bubble" ref={box}>
+      {open && (
+        <div className="bubble-card" role="dialog" aria-label="Chat with Tessy">
+          <p className="bubble-h">
+            Chat with us<span className="dot">.</span>
+          </p>
+          <p className="bubble-p">A quote, your project, a payment or any question. We answer right in the chat.</p>
+          <a className="bubble-go" href={`${PORTAL}/dashboard?chat=1`}>
+            Open the chat <span aria-hidden="true">→</span>
+          </a>
+          <a className="bubble-alt" href={`${PORTAL}/signup`}>
+            New here? Make a free account
+          </a>
+          <p className="bubble-mail">
+            Or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </p>
+        </div>
+      )}
+      <button type="button" className="bubble-btn" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? "Close chat" : "Chat with Tessy"}>
+        {open ? (
+          <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path d="M4 5.5A2.5 2.5 0 016.5 3h11A2.5 2.5 0 0120 5.5v9a2.5 2.5 0 01-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V17A2.5 2.5 0 014 14.5v-9z" fill="currentColor" />
+          </svg>
+        )}
+      </button>
+    </div>
+  );
+}
+
 export default function Layout() {
   const { pathname, hash } = useLocation();
   const showFab = useScrolledPast(700);
@@ -420,6 +473,7 @@ export default function Layout() {
         Start a project <span aria-hidden="true">→</span>
       </Link>
       <CookieNote />
+      <ChatBubble />
     </div>
   );
 }
