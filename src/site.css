@@ -1231,3 +1231,31 @@ html[data-theme="dark"] img { filter: none; }
 .dx-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 @media (max-width: 900px) { .dx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .dx-grid { grid-template-columns: 1fr; } }
+
+/* ---------- home, plain (2026-12) ----------
+   One line, our offers as real ads, real screenshots. */
+.band-head.no-idx .band-title { grid-column: 1 / 8; }
+.contact-card .idx:empty { display: none; }
+.contact-card:not([class*="t-"]) { padding-left: 0; padding-right: 0; border-top: 2px solid var(--ink); }
+.home-top { padding-top: clamp(28px, 4vw, 56px); }
+.home-title { font-size: clamp(26px, 3.2vw, 46px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; max-width: 26ch; }
+.ads-top { margin-top: clamp(20px, 2.4vw, 32px); }
+.ads-frame { position: relative; overflow: hidden; background: #f4f4f0; }
+.ads-track { display: flex; transition: transform 0.5s var(--ease); }
+.ads-slide { flex: 0 0 100%; display: block; }
+.ads-slide img { display: block; width: 100%; height: auto; }
+.ads-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.94); color: #000; font-size: 18px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); }
+.ads-arrow.prev { left: 14px; }
+.ads-arrow.next { right: 14px; }
+.ads-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+.ads-dots button { width: 8px; height: 8px; border-radius: 999px; background: var(--line, #d9d9d9); transition: width 0.3s var(--ease); }
+.ads-dots button.on { width: 28px; background: var(--ink); }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) var(--gap); }
+.shot { display: flex; flex-direction: column; gap: 4px; }
+.shot img { width: 100%; height: auto; aspect-ratio: 1152 / 720; object-fit: cover; object-position: top; display: block; border: 1px solid var(--line, #e6e6e6); margin-bottom: 12px; }
+.shot b { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.shot span { font-size: 14px; color: var(--sub); }
+.shot .shot-url { color: var(--ink); font-weight: 600; }
+.shot:hover b { text-decoration: underline; }
+.home-top + .band .reviews, .shots + .reviews { margin-top: clamp(48px, 5vw, 72px); }
+@media (max-width: 699px) { .ads-arrow { display: none; } .shots { grid-template-columns: 1fr; } }

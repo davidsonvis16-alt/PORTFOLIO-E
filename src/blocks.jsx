@@ -36,13 +36,12 @@ export function PriceRows() {
 }
 
 /* The steps climb like a staircase, each card a step higher than the last. */
-const STEP_TONES = ["t-pink", "t-lilac", "t-green", "t-tomato"];
 
 export function Steps() {
   return (
     <ol className="steps">
-      {PAY_STEPS.map((s, i) => (
-        <li key={s.n} className={STEP_TONES[i % STEP_TONES.length]} data-reveal>
+      {PAY_STEPS.map((s) => (
+        <li key={s.n} data-reveal>
           <span className="step-n">{s.n}</span>
           <h3>{s.title}</h3>
           <p>{s.body}</p>
@@ -53,10 +52,10 @@ export function Steps() {
 }
 
 /* Contact as one big card: the ask on the left, the ways to reach us on the right. */
-export function Contact({ n = "05" }) {
+export function Contact({ n = "" }) {
   return (
     <section id="contact" className="wrap contact" aria-labelledby="contact-title">
-      <div className="contact-card t-blue">
+      <div className="contact-card">
         <SecHead n={n} title="Contact" />
         <div className="contact-main">
           <h2 id="contact-title" className="contact-title">

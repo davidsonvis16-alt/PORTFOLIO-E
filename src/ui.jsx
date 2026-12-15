@@ -399,8 +399,8 @@ export function SecHead({ n, title, id, note }) {
    full width so the cards underneath can use all twelve columns. */
 export function BandHead({ n, title, id, note }) {
   return (
-    <div className="band-head">
-      <span className="idx">{n}</span>
+    <div className={`band-head${n ? "" : " no-idx"}`}>
+      {n && <span className="idx">{n}</span>}
       <h2 id={id} className="band-title">
         {title}
         <span className="dot">.</span>
