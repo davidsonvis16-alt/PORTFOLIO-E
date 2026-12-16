@@ -1,4 +1,4 @@
-import { BandHead, Mark } from "./ui";
+import { BandHead } from "./ui";
 
 /* Emails a business sends its own customers: the name in heavy black, then a
    small thin line on what it means. */
@@ -23,53 +23,33 @@ export function Emails() {
           </li>
         ))}
       </ul>
-      <Letters />
+      <MailShots />
     </section>
   );
 }
 
-/* Our own three, shrunk onto the page: what a client actually gets. */
-const LETTERS = [
-  { kind: "Reminder", title: "Due in 5 days", rows: [["Service", "Website upkeep"], ["Due", "Fri 11 Dec"]], total: ["Amount", "KSh 3,000"], end: "pay" },
-  { kind: "Invoice", no: "INV-3F9A2C", title: "Invoice", rows: [["Website — deposit", "KSh 12,500"], ["Due", "Sun 13 Dec"]], total: ["Total", "KSh 12,500"], end: "pay" },
-  { kind: "Receipt", no: "RCT-T83920", title: "Payment received", rows: [["Method", "M-Pesa"], ["Paid", "Sun 6 Dec"]], total: ["Total paid", "KSh 12,500"], end: "stamp" },
+/* Real offer emails for our demo businesses, rendered by tools/design/emails.mjs. */
+const MAILS = [
+  ["kahawa", "Kahawa & Crumb", "Welcome code"],
+  ["jave", "Jave", "Weekend special"],
+  ["kijani", "Kijani Kafe", "Happy hour"],
+  ["petal", "Petal", "Flowers this week"],
+  ["kiatu", "Maison Kiatu", "New stock"],
+  ["eden", "Eden", "New phone in stock"],
 ];
 
-function Letters() {
+export function MailShots() {
   return (
-    <div className="letters" aria-label="Our reminder, invoice and receipt emails">
-      {LETTERS.map((l) => (
-        <article key={l.kind} className="letter" data-reveal>
-          <header>
-            <Mark />
-            <span>
-              {l.kind}
-              {l.no && <b>{l.no}</b>}
-            </span>
-          </header>
-          <h3>
-            {l.title}
-            <span className="dot">.</span>
-          </h3>
-          <dl>
-            {l.rows.map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-            <div className="letter-total">
-              <dt>{l.total[0]}</dt>
-              <dd>{l.total[1]}</dd>
-            </div>
-          </dl>
-          {l.end === "pay" ? <span className="letter-pay">Pay {l.total[1]} →</span> : <span className="letter-stamp">PAID</span>}
-          <p className="letter-sign">
-            — <b>Tessy</b>
-          </p>
-        </article>
+    <ul className="mailshots" aria-label="Example offer emails">
+      {MAILS.map(([k, name, what]) => (
+        <li key={k}>
+          <a href={`/work/emails/${k}.jpg`} target="_blank" rel="noopener">
+            <img src={`/work/emails/${k}.jpg`} alt={`${name}: ${what} email`} loading="lazy" />
+          </a>
+          <p><b>{name}</b> · {what}</p>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 

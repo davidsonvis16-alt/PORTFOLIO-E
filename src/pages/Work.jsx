@@ -2,6 +2,7 @@ import { CASE_META, CASE_STUDIES, OTHER_BUILDS } from "../data";
 import LIVE from "../live.json";
 import { Link } from "react-router-dom";
 import { BandHead } from "../ui";
+import { MailShots } from "../sections";
 import { DesignShow } from "../designShow";
 import { AdBoard } from "../adBoard";
 
@@ -24,12 +25,13 @@ export default function Work() {
           Work<span className="dot">.</span>
         </h1>
         <p className="plain-sub">
-          {liveCount} sites live: {CASE_STUDIES.length} for clients, the rest demos. Design and ads below.
+          {liveCount} sites live: {CASE_STUDIES.length} for clients, the rest demos. Design, ads and emails below.
         </p>
         <nav className="jump" aria-label="Jump to">
           <a href="#sites" className="pill-link">Sites</a>
           <a href="#design" className="pill-link">Design & branding</a>
           <a href="#ads" className="pill-link">Ads</a>
+          <a href="#emails" className="pill-link">Emails</a>
         </nav>
       </section>
 
@@ -68,6 +70,11 @@ export default function Work() {
             All ads <span aria-hidden="true">→</span>
           </Link>
         </div>
+      </section>
+
+      <section id="emails" className="wrap band" aria-labelledby="emails-title">
+        <BandHead title="Offer emails" id="emails-title" note="For our demo businesses. Tap one to see it all." />
+        <MailShots />
       </section>
     </>
   );
